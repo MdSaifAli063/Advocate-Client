@@ -2,7 +2,6 @@
 
 import React from "react";
 import { siteConfig, TimelineItem } from "@/src/data/siteConfig";
-import { Calendar, Milestone, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Experience: React.FC = () => {

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { siteConfig } from "@/src/data/siteConfig";
-import { GraduationCap, Landmark, Languages, Award, BookOpen, CheckCircle2 } from "lucide-react";
+import { GraduationCap, Landmark, Languages, BookOpen, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const About: React.FC = () => {
@@ -42,7 +42,7 @@ export const About: React.FC = () => {
             </p>
 
             <p className="text-sm sm:text-base text-[#555555] leading-relaxed mb-8">
-              With a practice founded on rigorous statutory research, thorough factual cross-examination, and meticulous courtroom drafting, Adv. Sharma advocates for individuals, families, and businesses before trial tribunals and the constitutional appellate bench.
+              With a practice founded on rigorous statutory research, thorough factual cross-examination, and meticulous courtroom drafting, Adv. Rajesh Kumar advocates for individuals, families, and businesses before trial tribunals and the constitutional appellate bench.
             </p>
 
             {/* Key Pillars */}

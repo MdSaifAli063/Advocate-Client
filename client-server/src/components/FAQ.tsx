@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { siteConfig, FAQItem } from "@/src/data/siteConfig";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const FAQ: React.FC = () => {

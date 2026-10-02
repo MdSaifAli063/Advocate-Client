@@ -22,7 +22,7 @@ export const WhyChooseMe: React.FC = () => {
             The Chambers Standard
           </span>
           <h2 className="font-serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111] mt-3 mb-4">
-            Why Choose Adv. Rajesh Kumar Sharma
+            Why Choose {siteConfig.name}
           </h2>
           <p className="text-base text-[#555555]">
             Providing principled counsel with uncompromising dedication to client interests and courtroom precision.
