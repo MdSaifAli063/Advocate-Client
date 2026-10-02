@@ -1,10 +1,26 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { siteConfig } from "@/src/data/siteConfig";
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://advrajeshsharma.in"),
+  metadataBase: new URL("https://advrajeshkumar.in"),
   title: `${siteConfig.name} | ${siteConfig.title}`,
   description: siteConfig.shortBio,
   keywords: [
@@ -14,7 +30,7 @@ export const metadata: Metadata = {
     "Criminal Lawyer Bengaluru",
     "Family Lawyer Bengaluru",
     "Civil Advocate Bengaluru",
-    "Adv. Rajesh Kumar Sharma",
+    "Adv. Rajesh Kumar",
   ],
   authors: [{ name: siteConfig.name }],
   openGraph: {
@@ -39,6 +55,16 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
   },
 };
 
@@ -68,20 +94,21 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      className={`scroll-smooth ${cormorant.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#FAF8F5] text-[#111111] antialiased selection:bg-[#B08D57] selection:text-white min-h-screen flex flex-col font-sans-body">
+      <body
+        className="bg-[#FAF8F5] text-[#111111] antialiased selection:bg-[#B08D57] selection:text-white min-h-screen flex flex-col font-sans-body"
+        suppressHydrationWarning
+      >
         <Toaster position="top-right" richColors />
         {children}
       </body>

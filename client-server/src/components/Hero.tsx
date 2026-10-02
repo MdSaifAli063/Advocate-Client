@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { siteConfig } from "@/src/data/siteConfig";
-import { ShieldCheck, Calendar, ArrowRight, MessageSquare } from "lucide-react";
+import { ShieldCheck, ArrowRight, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Hero: React.FC = () => {
@@ -109,7 +109,7 @@ export const Hero: React.FC = () => {
                   {/* Caption badge inside photo */}
                   <div className="absolute bottom-4 left-4 right-4 text-white">
                     <p className="font-serif-heading text-lg font-semibold tracking-wide">
-                      Chambers of Adv. Rajesh Sharma
+                      Chambers of {siteConfig.name}
                     </p>
                     <p className="text-xs text-white/80 tracking-wider uppercase">
                       High Court of Karnataka

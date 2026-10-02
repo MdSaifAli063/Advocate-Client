@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { siteConfig } from "@/src/data/siteConfig";
-import { Scale, ArrowUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -30,9 +31,17 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-12">
           {/* Col 1: Identity & Crest */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-sm bg-[#FAF8F5] text-[#111111] flex items-center justify-center font-serif text-xl font-bold tracking-wider border border-[#B08D57]">
-                RKS
+            <div className="flex items-center gap-3.5">
+              <div className="relative w-11 h-11 rounded-full border-2 border-[#B08D57] bg-black p-0.5 shadow-md shrink-0">
+                <div className="relative w-full h-full rounded-full overflow-hidden bg-black">
+                  <Image
+                    src="/logo.png"
+                    alt={`${siteConfig.name} - Advocate Logo`}
+                    fill
+                    sizes="44px"
+                    className="object-contain"
+                  />
+                </div>
               </div>
               <div>
                 <h3 className="font-serif-heading text-xl font-bold text-white tracking-wide">
@@ -153,7 +162,7 @@ export const Footer: React.FC = () => {
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
           <p className="text-[#999999]">
-            Chambers of Adv. Rajesh Kumar Sharma &bull; Bengaluru, India
+            Chambers of {siteConfig.name} &bull; Bengaluru, India
           </p>
         </div>
       </div>

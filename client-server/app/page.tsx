@@ -12,7 +12,7 @@ import { WhatsAppButton } from "@/src/components/WhatsAppButton";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FAF8F5]">
+    <div className="relative min-h-screen flex flex-col bg-[#FAF8F5] overflow-x-hidden">
       {/* 1. Sticky Navbar */}
       <Navbar />
 

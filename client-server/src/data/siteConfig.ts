@@ -68,14 +68,14 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "Adv. Rajesh Kumar Sharma",
-  shortName: "Adv. Rajesh Sharma",
+  name: "Adv. Rajesh Kumar",
+  shortName: "Adv. Rajesh Kumar",
   title: "Advocate, High Court of Karnataka & District Courts, Bengaluru",
   enrollmentNo: "KAR/1234/2009",
   experienceYears: "15+",
   tagline: "Trusted legal counsel. Clear advice. Committed representation.",
   shortBio:
-    "Adv. Rajesh Kumar Sharma is an advocate with over 15 years of experience across civil, criminal, family, and property matters. Practicing before the High Court of Karnataka and the District Courts of Bengaluru, he is known for careful preparation, honest advice, and clear communication at every stage of a case.",
+    "Adv. Rajesh Kumar is an advocate with over 15 years of experience across civil, criminal, family, and property matters. Practicing before the High Court of Karnataka and the District Courts of Bengaluru, he is known for careful preparation, honest advice, and clear communication at every stage of a case.",
   education: [
     {
       degree: "LL.B. (Bachelor of Laws)",
@@ -211,7 +211,7 @@ export const siteConfig: SiteConfig = {
       name: "Priya M.",
       category: "Property Dispute",
       content:
-        "Adv. Sharma provided clear, practical advice during our property partition suit. His methodical approach in court brought us immense clarity and peace of mind.",
+        "Adv. Rajesh Kumar provided clear, practical advice during our property partition suit. His methodical approach in court brought us immense clarity and peace of mind.",
     },
     {
       name: "Arun K.",
@@ -262,16 +262,16 @@ export const siteConfig: SiteConfig = {
     address: "Chamber No. 12, 2nd Floor, Law Chambers, MG Road, Bengaluru, Karnataka 560001",
     phone: "+91 98765 43210",
     phoneRaw: "919876543210",
-    email: "contact@advrajeshsharma.in",
+    email: "contact@advrajeshkumar.in",
     whatsApp: "919876543210",
-    whatsAppMessage: "Hello Adv. Sharma, I would like to consult regarding a legal matter.",
+    whatsAppMessage: "Hello Adv. Rajesh Kumar, I would like to consult regarding a legal matter.",
     hours: "Mon–Sat, 10:00 AM – 7:00 PM",
     googleMapsEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.97967923485!2d77.6080352758832!3d12.973796815545226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae167e42d7212d%3A0x6a0efb3f46f32899!2sM.G.%20Road%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
   },
   socials: {
-    linkedin: "https://linkedin.com/in/advrajeshsharma-demo",
-    instagram: "https://instagram.com/advrajeshsharma-demo",
+    linkedin: "https://linkedin.com/in/advrajeshkumar-demo",
+    instagram: "https://instagram.com/advrajeshkumar-demo",
   },
   disclaimer:
     "The information on this website is for general informational purposes only and does not constitute legal advice or solicitation. Contacting the advocate through this website does not create an advocate-client relationship.",

@@ -92,8 +92,7 @@ export const ContactSection: React.FC = () => {
       }
 
       toast.success("Consultation Request Received", {
-        description:
-          "Thank you, your message has reached Adv. Rajesh Sharma's chambers. We will contact you shortly.",
+        description: `Thank you, your message has reached ${siteConfig.name}'s chambers. We will contact you shortly.`,
         duration: 5000,
       });
 

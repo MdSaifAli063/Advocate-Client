@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Subtle luxury dark gradient -->
+    <radialGradient id="badgeBg" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Solid Black Base Circle -->
+  <circle cx="256" cy="256" r="252" fill="#0A0A0A"/>
+
+  <!-- Outer Fine White/Silver Ring -->
+  <circle cx="256" cy="256" r="248" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+
+  <!-- Inner Concentric Dark Circle -->
+  <circle cx="256" cy="256" r="238" fill="url(#badgeBg)"/>
+
+  <!-- Inner Thin White Ring -->
+  <circle cx="256" cy="256" r="234" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+
+  <!-- Advocate Collar Tabs & Hanging Bands -->
+  <g fill="#FFFFFF">
+    <!-- Left Collar Wing Tab -->
+    <polygon points="256,178 154,108 134,214 196,184 256,178" />
+
+    <!-- Right Collar Wing Tab -->
+    <polygon points="256,178 358,108 378,214 316,184 256,178" />
+
+    <!-- Left Hanging Band -->
+    <polygon points="196,184 248,184 224,424 162,424" />
+
+    <!-- Right Hanging Band -->
+    <polygon points="264,184 316,184 350,424 288,424" />
+  </g>
+</svg>
