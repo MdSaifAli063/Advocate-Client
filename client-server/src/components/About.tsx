@@ -7,14 +7,14 @@ import { motion } from "framer-motion";
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-20 lg:py-28 bg-[#FAF8F5] border-b border-[#E8E2D9]">
+    <section id="about" className="py-14 sm:py-20 lg:py-28 bg-[#F9FAFB] border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#B08D57] font-semibold">
+          <span className="text-xs uppercase tracking-widest text-neutral-500 font-semibold">
             About Counsel
           </span>
-          <h2 className="font-serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111] mt-3 mb-4">
+          <h2 className="font-serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 mt-2 mb-4">
             Committed to Legal Integrity & Diligent Advocacy
           </h2>
           <div className="w-16 h-0.5 bg-[#B08D57] mx-auto" />
@@ -28,37 +28,37 @@ export const About: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 bg-white p-8 sm:p-10 rounded-sm border border-[#E8E2D9] shadow-soft"
+            className="lg:col-span-7 bg-white p-6 sm:p-10 rounded border border-neutral-200 border-t-2 border-t-[#B08D57] shadow-sm"
           >
-            <h3 className="font-serif-heading text-2xl font-bold text-[#111111] mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 rounded-full bg-[#F6F2EA] flex items-center justify-center text-[#B08D57]">
+            <h3 className="font-serif-heading text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 rounded bg-neutral-100 border border-[#B08D57]/40 flex items-center justify-center text-[#B08D57]">
                 <BookOpen className="w-4 h-4" />
               </span>
               Professional Profile
             </h3>
 
-            <p className="text-base sm:text-lg text-[#333333] leading-relaxed mb-6 font-sans">
+            <p className="text-base sm:text-lg text-neutral-800 leading-relaxed mb-6 font-sans">
               {siteConfig.shortBio}
             </p>
 
-            <p className="text-sm sm:text-base text-[#555555] leading-relaxed mb-8">
-              With a practice founded on rigorous statutory research, thorough factual cross-examination, and meticulous courtroom drafting, Adv. Rajesh Kumar advocates for individuals, families, and businesses before trial tribunals and the constitutional appellate bench.
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-8">
+              With 6–7 years of intensive courtroom advocacy, statutory research, and thorough drafting at <strong>{siteConfig.firmName}</strong>, {siteConfig.name} handles all types of cases—including Civil, Criminal, Cheque (138 NI Act), Consumer, Commercial, Administrative, Labour, Family &amp; Matrimonial, Cyber Crime, MVC, Banking, GST &amp; Income Tax matters, as well as comprehensive Legal Opinions and Document Verification before Trial Courts, all Tribunals, KAT, and the High Court.
             </p>
 
             {/* Key Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-[#E8E2D9]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-neutral-200">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#B08D57] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-black shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-[#111111]">Careful Case Preparation</h4>
-                  <p className="text-xs text-[#6B7280] mt-0.5">Every fact and precedent vetted prior to hearings.</p>
+                  <h4 className="text-sm font-semibold text-neutral-900">Careful Case Preparation</h4>
+                  <p className="text-xs text-neutral-500 mt-0.5">Every fact and precedent vetted prior to hearings.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#B08D57] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-black shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-[#111111]">Transparent Strategy</h4>
-                  <p className="text-xs text-[#6B7280] mt-0.5">Honest probabilities shared with no false assurances.</p>
+                  <h4 className="text-sm font-semibold text-neutral-900">Transparent Strategy</h4>
+                  <p className="text-xs text-neutral-500 mt-0.5">Honest probabilities shared with no false assurances.</p>
                 </div>
               </div>
             </div>
@@ -72,30 +72,38 @@ export const About: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-white p-6 rounded-sm border border-[#E8E2D9] shadow-soft"
+              className="bg-white p-6 rounded border border-neutral-200 shadow-sm"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 rounded-full bg-[#F6F2EA] flex items-center justify-center text-[#B08D57]">
+                <div className="w-8 h-8 rounded bg-neutral-100 border border-[#B08D57]/40 flex items-center justify-center text-[#B08D57]">
                   <Landmark className="w-4 h-4" />
                 </div>
-                <h4 className="text-sm uppercase tracking-wider font-semibold text-[#111111]">
+                <h4 className="text-xs uppercase tracking-wider font-semibold text-neutral-900">
                   Courts of Practice & Enrollment
                 </h4>
               </div>
 
               <div className="space-y-3">
-                <div className="flex justify-between items-center py-2 border-b border-[#E8E2D9]/60 text-sm">
-                  <span className="text-[#6B7280]">Bar Enrollment</span>
-                  <span className="font-semibold text-[#111111]">{siteConfig.enrollmentNo}</span>
+                <div className="flex justify-between items-center py-2 border-b border-neutral-100 text-sm gap-2">
+                  <span className="text-neutral-500 shrink-0">Law Firm</span>
+                  <span className="font-semibold text-neutral-900 text-right">{siteConfig.firmName}</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-[#E8E2D9]/60 text-sm">
-                  <span className="text-[#6B7280]">State Bar Council</span>
-                  <span className="font-semibold text-[#111111]">Karnataka Bar Council</span>
+                <div className="flex justify-between items-center py-2 border-b border-neutral-100 text-sm gap-2">
+                  <span className="text-neutral-500 shrink-0">Qualification</span>
+                  <span className="font-semibold text-neutral-900 text-right">{siteConfig.qualification} &bull; Advocate High Court</span>
                 </div>
-                <div className="flex justify-between items-center py-2 text-sm">
-                  <span className="text-[#6B7280]">Primary Jurisdiction</span>
-                  <span className="font-semibold text-[#111111] text-right">
-                    High Court of Karnataka & Bengaluru District Courts
+                <div className="flex justify-between items-center py-2 border-b border-neutral-100 text-sm gap-2">
+                  <span className="text-neutral-500 shrink-0">Experience</span>
+                  <span className="font-semibold text-neutral-900 text-right">{siteConfig.experienceYears} Years</span>
+                </div>
+                <div className="flex justify-between items-center py-2 border-b border-neutral-100 text-sm gap-2">
+                  <span className="text-neutral-500 shrink-0">Bar Council</span>
+                  <span className="font-semibold text-neutral-900 text-right">{siteConfig.enrollmentNo}</span>
+                </div>
+                <div className="flex justify-between items-start py-2 text-sm gap-2">
+                  <span className="text-neutral-500 shrink-0">Courts &amp; Forums</span>
+                  <span className="font-semibold text-neutral-900 text-right">
+                    All Trial Courts, All Tribunals, KAT &amp; High Court
                   </span>
                 </div>
               </div>
@@ -107,13 +115,13 @@ export const About: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white p-6 rounded-sm border border-[#E8E2D9] shadow-soft"
+              className="bg-white p-6 rounded border border-neutral-200 shadow-sm"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 rounded-full bg-[#F6F2EA] flex items-center justify-center text-[#B08D57]">
+                <div className="w-8 h-8 rounded bg-neutral-100 border border-[#B08D57]/40 flex items-center justify-center text-[#B08D57]">
                   <GraduationCap className="w-4 h-4" />
                 </div>
-                <h4 className="text-sm uppercase tracking-wider font-semibold text-[#111111]">
+                <h4 className="text-xs uppercase tracking-wider font-semibold text-neutral-900">
                   Education & Qualifications
                 </h4>
               </div>
@@ -122,13 +130,13 @@ export const About: React.FC = () => {
                 {siteConfig.education.map((edu, idx) => (
                   <div
                     key={idx}
-                    className="py-2 border-b last:border-b-0 border-[#E8E2D9]/60 text-sm flex justify-between items-baseline"
+                    className="py-2 border-b last:border-b-0 border-neutral-100 text-sm flex justify-between items-baseline gap-3"
                   >
-                    <div>
-                      <p className="font-semibold text-[#111111]">{edu.degree}</p>
-                      <p className="text-xs text-[#6B7280]">{edu.institution}</p>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-neutral-900">{edu.degree}</p>
+                      <p className="text-xs text-neutral-500">{edu.institution}</p>
                     </div>
-                    <span className="text-xs font-medium text-[#B08D57] bg-[#F6F2EA] px-2 py-0.5 rounded-sm">
+                    <span className="text-xs font-mono font-medium text-neutral-800 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200 shrink-0 whitespace-nowrap">
                       {edu.year}
                     </span>
                   </div>
@@ -142,24 +150,24 @@ export const About: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-white p-6 rounded-sm border border-[#E8E2D9] shadow-soft"
+              className="bg-white p-6 rounded border border-neutral-200 shadow-sm"
             >
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 rounded-full bg-[#F6F2EA] flex items-center justify-center text-[#B08D57]">
+                <div className="w-8 h-8 rounded bg-neutral-100 border border-[#B08D57]/40 flex items-center justify-center text-[#B08D57]">
                   <Languages className="w-4 h-4" />
                 </div>
-                <h4 className="text-sm uppercase tracking-wider font-semibold text-[#111111]">
+                <h4 className="text-xs uppercase tracking-wider font-semibold text-neutral-900">
                   Languages Spoken
                 </h4>
               </div>
-              <p className="text-xs text-[#6B7280] mb-3">
+              <p className="text-xs text-neutral-500 mb-3">
                 Comfortable consulting and drafting in:
               </p>
               <div className="flex flex-wrap gap-2">
                 {siteConfig.languages.map((lang) => (
                   <span
                     key={lang}
-                    className="px-3 py-1 bg-[#FAF8F5] border border-[#E8E2D9] text-[#111111] text-xs font-semibold rounded-sm tracking-wide"
+                    className="px-3 py-1 bg-neutral-100 border border-neutral-300 text-neutral-900 text-xs font-semibold rounded tracking-wide"
                   >
                     {lang}
                   </span>
