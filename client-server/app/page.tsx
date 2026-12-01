@@ -3,6 +3,7 @@ import { Hero } from "@/src/components/Hero";
 import { About } from "@/src/components/About";
 import { PracticeAreas } from "@/src/components/PracticeAreas";
 import { WhyChooseMe } from "@/src/components/WhyChooseMe";
+import { DigitalPracticeShowcase } from "@/src/components/DigitalPracticeShowcase";
 import { Experience } from "@/src/components/Experience";
 import { Testimonials } from "@/src/components/Testimonials";
 import { FAQ } from "@/src/components/FAQ";
@@ -12,7 +13,7 @@ import { WhatsAppButton } from "@/src/components/WhatsAppButton";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FAF8F5] overflow-x-hidden">
+    <div className="relative min-h-screen flex flex-col bg-white overflow-x-hidden">
       {/* 1. Sticky Navbar */}
       <Navbar />
 
@@ -26,23 +27,26 @@ export default function Home() {
         {/* 4. Practice Areas */}
         <PracticeAreas />
 
-        {/* 5. Why Choose Me */}
+        {/* 5. Digital Law Practice Platform Showcase & Live Enquiry Tracking */}
+        <DigitalPracticeShowcase />
+
+        {/* 6. The Chambers Standard / Why Choose Me */}
         <WhyChooseMe />
 
-        {/* 6. Experience & Education Timeline */}
+        {/* 7. Experience & Education Timeline */}
         <Experience />
 
-        {/* 7. Client Testimonials */}
+        {/* 8. Client Testimonials */}
         <Testimonials />
 
-        {/* 8. Frequently Asked Questions */}
+        {/* 9. Frequently Asked Questions */}
         <FAQ />
 
-        {/* 9. Contact & Consultation Form */}
+        {/* 10. Contact, Consultation & Appointment Request */}
         <ContactSection />
       </main>
 
-      {/* 10. Footer with Legal Disclaimer & Demo Ribbon */}
+      {/* 11. Footer with Legal Disclaimer & Quick Links */}
       <Footer />
 
       {/* Persistent Floating WhatsApp Action */}

@@ -20,21 +20,23 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://advrajeshkumar.in"),
-  title: `${siteConfig.name} | ${siteConfig.title}`,
+  metadataBase: new URL("https://rcmlawchambers.in"),
+  title: `${siteConfig.name} | ${siteConfig.firmName}`,
   description: siteConfig.shortBio,
   keywords: [
-    "Advocate Bengaluru",
-    "High Court of Karnataka Lawyer",
-    "Property Lawyer Bengaluru",
-    "Criminal Lawyer Bengaluru",
-    "Family Lawyer Bengaluru",
-    "Civil Advocate Bengaluru",
-    "Adv. Rajesh Kumar",
+    "RCM LAW CHAMBERS",
+    "Adv. R. Chidananda Murthy",
+    "High Court Advocate",
+    "KAT Advocate",
+    "Civil and Criminal Lawyer",
+    "Cheque Bounce NI Act Advocate",
+    "Cyber Crime and MVC Lawyer",
+    "GST Income Tax Banking Advocate",
+    "Legal Opinion and Document Verification",
   ],
   authors: [{ name: siteConfig.name }],
   openGraph: {
-    title: `${siteConfig.name} - ${siteConfig.title}`,
+    title: `${siteConfig.name} — ${siteConfig.firmName}`,
     description: siteConfig.tagline,
     type: "website",
     locale: "en_IN",
@@ -43,13 +45,13 @@ export const metadata: Metadata = {
         url: siteConfig.heroImage,
         width: 1200,
         height: 630,
-        alt: siteConfig.name,
+        alt: `${siteConfig.name} - ${siteConfig.firmName}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Advocate Bengaluru`,
+    title: `${siteConfig.name} | ${siteConfig.firmName}`,
     description: siteConfig.tagline,
   },
   robots: {
@@ -58,13 +60,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/rcm-crest.png?v=2", type: "image/png" },
+      { url: "/rcm-crest.svg?v=2", type: "image/svg+xml" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "/favicon.ico?v=2",
   },
 };
 
@@ -76,16 +79,16 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LegalService",
-    "name": siteConfig.name,
+    "name": `${siteConfig.firmName} — ${siteConfig.name}`,
     "description": siteConfig.shortBio,
     "telephone": siteConfig.contact.phone,
     "email": siteConfig.contact.email,
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Chamber No. 12, 2nd Floor, Law Chambers, MG Road",
+      "streetAddress": "2nd Floor, Opp. Shrike Bus Stop, K.S. Town",
       "addressLocality": "Bengaluru",
       "addressRegion": "Karnataka",
-      "postalCode": "560001",
+      "postalCode": "560060",
       "addressCountry": "IN",
     },
     "openingHours": "Mo-Sa 10:00-19:00",
@@ -106,7 +109,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="bg-[#FAF8F5] text-[#111111] antialiased selection:bg-[#B08D57] selection:text-white min-h-screen flex flex-col font-sans-body"
+        className="bg-white text-neutral-900 antialiased selection:bg-black selection:text-white min-h-screen flex flex-col font-sans-body"
         suppressHydrationWarning
       >
         <Toaster position="top-right" richColors />

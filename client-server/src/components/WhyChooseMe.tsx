@@ -14,17 +14,17 @@ const iconMap: Record<string, React.ElementType> = {
 
 export const WhyChooseMe: React.FC = () => {
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF8F5] border-b border-[#E8E2D9]">
+    <section className="py-14 sm:py-20 lg:py-28 bg-[#F9FAFB] border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#B08D57] font-semibold">
+          <span className="text-xs uppercase tracking-widest text-neutral-500 font-semibold">
             The Chambers Standard
           </span>
-          <h2 className="font-serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111] mt-3 mb-4">
+          <h2 className="font-serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 mt-2 mb-4">
             Why Choose {siteConfig.name}
           </h2>
-          <p className="text-base text-[#555555]">
+          <p className="text-base text-neutral-600">
             Providing principled counsel with uncompromising dedication to client interests and courtroom precision.
           </p>
           <div className="w-16 h-0.5 bg-[#B08D57] mx-auto mt-6" />
@@ -41,24 +41,24 @@ export const WhyChooseMe: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white p-8 rounded-sm border border-[#E8E2D9] shadow-soft hover:shadow-elevated transition-all flex flex-col justify-between"
+                className="bg-white p-6 sm:p-8 rounded border border-neutral-200 shadow-sm hover:border-[#B08D57] hover:shadow-lg transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-sm bg-[#FAF8F5] border border-[#E8E2D9] flex items-center justify-center text-[#B08D57] mb-6">
+                  <div className="w-12 h-12 rounded bg-neutral-100 border border-[#B08D57]/30 flex items-center justify-center text-[#B08D57] mb-6">
                     <Icon className="w-6 h-6" />
                   </div>
 
-                  <h3 className="font-serif-heading text-xl font-bold text-[#111111] mb-3">
+                  <h3 className="font-serif-heading text-xl font-bold text-neutral-900 mb-3">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm text-[#555555] leading-relaxed">
+                  <p className="text-sm text-neutral-600 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E8E2D9]/60 flex items-center gap-2 text-xs font-semibold text-[#B08D57] uppercase tracking-wider">
-                  <Check className="w-3.5 h-3.5" />
+                <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center gap-2 text-xs font-semibold text-neutral-800 uppercase tracking-wider">
+                  <Check className="w-3.5 h-3.5 text-[#B08D57]" />
                   <span>Chambers Guarantee</span>
                 </div>
               </motion.div>
