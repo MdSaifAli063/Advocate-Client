@@ -19,8 +19,12 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://rcmlawchambers.in");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rcmlawchambers.in"),
+  metadataBase: new URL(siteUrl),
   title: `${siteConfig.name} | ${siteConfig.firmName}`,
   description: siteConfig.shortBio,
   keywords: [

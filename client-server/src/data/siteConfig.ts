@@ -891,7 +891,7 @@ export const siteConfig: SiteConfig = {
     phone: "+91 90352 11338",
     phoneRaw: "919035211338",
     email: "rclawchambers33@gmail.com",
-    whatsApp: "919035211338",
+    whatsApp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919035211338",
     whatsAppMessage:
       "Hello Adv. R. Chidananda Murthy (RCM LAW CHAMBERS), I would like to consult regarding a legal matter.",
     hours: "Mon–Sat, 10:00 AM – 7:00 PM",
