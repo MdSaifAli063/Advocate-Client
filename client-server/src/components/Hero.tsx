@@ -86,30 +86,28 @@ export const Hero: React.FC = () => {
             <div className="relative w-full max-w-md">
               {/* Outer decorative border & shadow */}
               <div className="relative bg-white p-3 rounded border border-[#B08D57]/40 shadow-xl">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded bg-neutral-200">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t bg-neutral-900">
                   <Image
                     src={siteConfig.heroImage}
-                    alt={siteConfig.name}
+                    alt={`${siteConfig.name} - ${siteConfig.firmName}`}
                     fill
                     priority
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 440px"
                     className="object-cover object-top hover:scale-[1.02] transition-transform duration-700 ease-out"
                   />
-                  {/* Subtle lower gradient overlay for text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
+                </div>
 
-                  {/* Caption badge inside photo */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <p className="font-serif-heading text-lg font-semibold tracking-wide">
-                      {siteConfig.firmName}
-                    </p>
-                    <p className="text-[11px] text-[#C5A880] tracking-wider uppercase font-semibold mb-0.5">
-                      {siteConfig.firmSubtitle}
-                    </p>
-                    <p className="text-xs text-neutral-200 tracking-wider uppercase font-medium">
-                      {siteConfig.name} ({siteConfig.qualification})
-                    </p>
-                  </div>
+                {/* Caption strip cleanly below photo so desk nameplate & books remain unobstructed */}
+                <div className="bg-black text-white px-4 py-3.5 rounded-b border-t border-[#B08D57]/40">
+                  <p className="font-serif-heading text-base sm:text-lg font-semibold tracking-wide text-white leading-snug">
+                    {siteConfig.firmName}
+                  </p>
+                  <p className="text-[11px] text-[#C5A880] tracking-wider uppercase font-semibold mt-0.5">
+                    {siteConfig.firmSubtitle}
+                  </p>
+                  <p className="text-xs text-neutral-300 tracking-wider uppercase font-medium mt-0.5">
+                    {siteConfig.name} ({siteConfig.qualification})
+                  </p>
                 </div>
 
                 {/* Seal / Emblem badge */}

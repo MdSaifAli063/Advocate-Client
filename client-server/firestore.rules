@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper: signed-in Firebase Auth administrator
+    function isSignedInAdmin() {
+      return request.auth != null;
+    }
+
+    // Legal Articles: Publicly readable, Admin write-only
+    match /articles/{articleId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedInAdmin();
+    }
+
+    // Case Tracking Dockets: Publicly queryable by Reference ID, Admin write-only
+    match /enquiries/{refId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedInAdmin();
+    }
+
+    // Consultation Requests: Public intake submission allowed, only Admin can read/manage
+    match /consultations/{consultationId} {
+      allow create: if request.resource.data.keys().hasAll([
+        'refId',
+        'fullName',
+        'phone',
+        'email',
+        'matterType',
+        'message',
+        'status',
+        'createdAt'
+      ]);
+      allow read, update, delete: if isSignedInAdmin();
+    }
+  }
+}

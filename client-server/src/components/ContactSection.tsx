@@ -4,9 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { toast } from "sonner";
 import { siteConfig } from "@/src/data/siteConfig";
+import {
+  consultationSchema,
+  ConsultationFormData,
+} from "@/src/lib/consultationSchema";
 import {
   MapPin,
   Phone,
@@ -17,49 +20,24 @@ import {
   ShieldAlert,
   Loader2,
   CheckCircle,
+  AlertCircle,
 } from "lucide-react";
 
-const formSchema = z.object({
-  fullName: z
-    .string()
-    .min(2, { message: "Please provide your full legal name" })
-    .max(80),
-  phone: z
-    .string()
-    .min(10, { message: "Please provide a valid 10-digit mobile number" })
-    .regex(/^[0-9+\s-]{10,15}$/, { message: "Invalid phone format" }),
-  email: z.string().email({ message: "Please enter a valid email address" }),
-  matterType: z
-    .string()
-    .min(1, { message: "Please select the legal matter category" }),
-  consultationMode: z
-    .string()
-    .min(1, { message: "Please select your preferred consultation mode" }),
-  timeSlot: z
-    .string()
-    .min(1, { message: "Please choose a preferred consultation time window" }),
-  preferredDate: z.string().optional(),
-  message: z
-    .string()
-    .min(15, { message: "Please briefly describe your legal inquiry (min 15 characters)" })
-    .max(2000),
-  website_honeypot: z.string().optional(),
-});
+type FormData = ConsultationFormData;
 
-type FormData = z.infer<typeof formSchema>;
-
-function generateChamberReference(): string {
-  if (typeof window !== "undefined" && window.crypto && window.crypto.getRandomValues) {
-    const array = new Uint32Array(1);
-    window.crypto.getRandomValues(array);
-    return `RCM-2026-${100 + (array[0] % 900)}`;
+function getFallbackReference(): string {
+  if (typeof window !== "undefined" && window.crypto?.getRandomValues) {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    return `RCM-${new Date().getFullYear()}-${100 + (arr[0] % 900)}`;
   }
-  return `RCM-2026-${100 + (Date.now() % 900)}`;
+  return `RCM-${new Date().getFullYear()}-101`;
 }
 
 export const ContactSection: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [generatedRefId, setGeneratedRefId] = useState<string>("");
 
   const {
@@ -68,7 +46,7 @@ export const ContactSection: React.FC = () => {
     reset,
     formState: { errors },
   } = useForm<FormData>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(consultationSchema),
     defaultValues: {
       fullName: "",
       phone: "",
@@ -89,33 +67,41 @@ export const ContactSection: React.FC = () => {
     }
 
     setIsSubmitting(true);
+    setSubmitError(null);
+    setIsSubmitted(false);
 
     try {
-      const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+      const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "/api/consultation";
 
-      if (endpoint) {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(data),
-        });
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
-        if (!response.ok) {
-          throw new Error("Failed to send consultation inquiry.");
-        }
-      } else {
-        // Simulated network delay
-        await new Promise((resolve) => setTimeout(resolve, 900));
+      const result = (await response.json().catch(() => ({}))) as {
+        success?: boolean;
+        refId?: string;
+        emailDelivered?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || result.success === false) {
+        throw new Error(
+          result.error || "Failed to send consultation inquiry. Please try again."
+        );
       }
 
-      const newRef = generateChamberReference();
+      const newRef = result.refId || getFallbackReference();
       setGeneratedRefId(newRef);
 
       toast.success("Consultation Request Received", {
-        description: `Reference ${newRef} generated. Our chambers will contact you shortly.`,
+        description: result.emailDelivered
+          ? `Reference ${newRef} emailed & logged with ${siteConfig.firmName}.`
+          : `Reference ${newRef} recorded in our chambers docket. Our office will contact you shortly.`,
         duration: 6000,
       });
 
@@ -123,7 +109,10 @@ export const ContactSection: React.FC = () => {
       reset();
     } catch (err: unknown) {
       const errorMessage =
-        err instanceof Error ? err.message : "Something went wrong. Please call or WhatsApp our office.";
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please call or WhatsApp our office.";
+      setSubmitError(errorMessage);
       toast.error("Submission Error", {
         description: errorMessage,
       });
@@ -263,6 +252,16 @@ export const ContactSection: React.FC = () => {
             <p className="text-sm text-neutral-600 mb-8">
               Submit your matter details. All submissions are protected under advocate-client legal privilege.
             </p>
+
+            {submitError && (
+              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                <div className="text-xs text-red-800 leading-relaxed">
+                  <strong className="block font-semibold mb-0.5">Unable to Deliver Request</strong>
+                  <span>{submitError}</span>
+                </div>
+              </div>
+            )}
 
             {isSubmitted && (
               <div className="mb-6 p-5 bg-neutral-50 border border-[#B08D57] rounded flex items-start gap-3">

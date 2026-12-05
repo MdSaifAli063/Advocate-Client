@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useState, useMemo, Suspense } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { siteConfig, SampleEnquiry } from "@/src/data/siteConfig";
+import {
+  findEnquiryWithFallback,
+  subscribeToEnquiry,
+} from "@/src/lib/chambersData";
 import { Navbar } from "@/src/components/Navbar";
 import { Footer } from "@/src/components/Footer";
 import { WhatsAppButton } from "@/src/components/WhatsAppButton";
@@ -29,56 +33,85 @@ import {
 
 function CaseTrackingView() {
   const searchParams = useSearchParams();
-  const initialRef = searchParams.get("ref") || "RCM-2026-119";
+  const initialRef = searchParams.get("ref") || "";
 
-  const initialMatch = useMemo(() => {
-    if (!initialRef) return siteConfig.sampleEnquiries[0];
-    return (
-      siteConfig.sampleEnquiries.find(
-        (item) => item.refId.toUpperCase() === initialRef.trim().toUpperCase()
-      ) || siteConfig.sampleEnquiries[0]
-    );
-  }, [initialRef]);
-
-  const [searchRef, setSearchRef] = useState<string>(initialMatch.refId);
-  const [trackedResult, setTrackedResult] = useState<SampleEnquiry | null>(initialMatch);
+  const [searchRef, setSearchRef] = useState<string>(initialRef);
+  const [trackedResult, setTrackedResult] = useState<SampleEnquiry | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [isSearching, setIsSearching] = useState(false);
   const [hasCopied, setHasCopied] = useState(false);
 
-  const handleSearch = (e: React.FormEvent) => {
+  // Sync deep-linked ?ref= against live Firestore dockets on load
+  useEffect(() => {
+    const paramRef = searchParams.get("ref");
+    if (!paramRef) return;
+    let active = true;
+    findEnquiryWithFallback(paramRef)
+      .then((match) => {
+        if (!active) return;
+        if (match) {
+          setSearchRef(match.refId);
+          setTrackedResult(match);
+          setSearchError(null);
+        } else {
+          setSearchRef(paramRef.trim().toUpperCase());
+          setTrackedResult(null);
+          setSearchError(
+            `No active case docket found for "${paramRef}". Please verify your Chamber File Reference ID or contact RCM LAW CHAMBERS.`
+          );
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        setSearchError(
+          `Unable to verify reference "${paramRef}" right now. Please try again shortly.`
+        );
+      });
+    return () => {
+      active = false;
+    };
+  }, [searchParams]);
+
+  const trackedRefId = trackedResult?.refId || null;
+  useEffect(() => {
+    if (!trackedRefId) return;
+    const unsubscribe = subscribeToEnquiry(trackedRefId, (liveMatch) => {
+      if (liveMatch) {
+        setTrackedResult(liveMatch);
+      }
+    });
+    return () => {
+      unsubscribe();
+    };
+  }, [trackedRefId]);
+
+  const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     setSearchError(null);
 
     const query = searchRef.trim().toUpperCase();
     if (!query) {
-      setSearchError("Please enter a valid Reference ID (e.g. RCM-2026-119)");
+      setSearchError("Please enter a valid Chamber File Reference ID (e.g. RCM-2026-001).");
       return;
     }
 
-    const match = siteConfig.sampleEnquiries.find(
-      (item) => item.refId.toUpperCase() === query
-    );
+    setIsSearching(true);
+    try {
+      const match = await findEnquiryWithFallback(query);
 
-    if (match) {
-      setTrackedResult(match);
-      toast.success("Case Docket Retrieved", {
-        description: `Loaded file record for ${match.refId}`,
-      });
-    } else {
-      setSearchError(
-        `No active file found for "${searchRef}". Try clicking one of the sample demo IDs below.`
-      );
-      setTrackedResult(null);
-    }
-  };
-
-  const loadSample = (refId: string) => {
-    setSearchRef(refId);
-    setSearchError(null);
-    const match = siteConfig.sampleEnquiries.find((item) => item.refId === refId);
-    if (match) {
-      setTrackedResult(match);
-      toast.info(`Demonstration File Loaded: ${refId}`);
+      if (match) {
+        setTrackedResult(match);
+        toast.success("Case Docket Retrieved", {
+          description: `Loaded file record for ${match.refId}`,
+        });
+      } else {
+        setSearchError(
+          `No active case docket found for "${searchRef}". Please verify your Chamber File Reference ID or contact RCM LAW CHAMBERS.`
+        );
+        setTrackedResult(null);
+      }
+    } finally {
+      setIsSearching(false);
     }
   };
 
@@ -145,7 +178,7 @@ function CaseTrackingView() {
                     type="text"
                     value={searchRef}
                     onChange={(e) => setSearchRef(e.target.value.toUpperCase())}
-                    placeholder="Enter Reference (e.g. RCM-2026-119)"
+                    placeholder="Enter your Chamber File Reference ID (e.g. RCM-2026-001)"
                     className="w-full pl-11 pr-8 py-3 bg-white border border-neutral-200 rounded-md text-sm font-mono font-bold text-neutral-900 placeholder:font-sans placeholder:font-normal placeholder:text-neutral-500 focus:outline-none focus:border-black transition-colors"
                   />
                   {searchRef && (
@@ -161,10 +194,11 @@ function CaseTrackingView() {
                 </div>
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-black hover:bg-neutral-900 text-white font-semibold text-xs uppercase tracking-wider rounded-md border border-[#B08D57] transition-all flex items-center justify-center gap-2 shrink-0 shadow-sm"
+                  disabled={isSearching}
+                  className="px-6 py-3 bg-black hover:bg-neutral-900 disabled:bg-neutral-700 text-white font-semibold text-xs uppercase tracking-wider rounded-md border border-[#B08D57] transition-all flex items-center justify-center gap-2 shrink-0 shadow-sm"
                 >
                   <SearchCheck className="w-4 h-4 text-[#B08D57]" />
-                  <span>Track Status</span>
+                  <span>{isSearching ? "Searching..." : "Track Status"}</span>
                 </button>
               </div>
             </form>
@@ -177,31 +211,11 @@ function CaseTrackingView() {
               </div>
             )}
 
-            {/* Demo Reference ID Pills */}
-            <div className="max-w-2xl mx-auto bg-neutral-50 p-4 rounded-md border border-neutral-200 text-xs">
-              <span className="text-neutral-600 font-semibold block mb-2">
-                Click a Sample Demonstration Reference to Inspect Real Files:
-              </span>
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {siteConfig.sampleEnquiries.map((sample) => (
-                  <button
-                    key={sample.refId}
-                    type="button"
-                    onClick={() => loadSample(sample.refId)}
-                    className={`px-3 py-1.5 rounded font-mono text-xs font-semibold transition-all border ${
-                      trackedResult?.refId === sample.refId
-                        ? "bg-black text-white border-[#B08D57] shadow-sm"
-                        : "bg-white text-neutral-700 border-neutral-300 hover:border-black"
-                    }`}
-                  >
-                    <span>{sample.refId}</span>
-                    <span className="ml-1.5 opacity-60 text-[10px] font-sans">
-                      ({sample.statusBadge})
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
+            {!trackedResult && !searchError && (
+              <p className="text-xs text-neutral-500 max-w-lg mx-auto">
+                Case dockets are confidential and retrieved securely using the exact Reference ID issued by RCM LAW CHAMBERS.
+              </p>
+            )}
           </div>
         </section>
 

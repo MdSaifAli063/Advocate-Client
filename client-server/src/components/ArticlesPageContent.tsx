@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { siteConfig, LegalArticle } from "@/src/data/siteConfig";
+import { subscribeToPublishedArticles } from "@/src/lib/chambersData";
 import { Navbar } from "@/src/components/Navbar";
 import { Footer } from "@/src/components/Footer";
 import { WhatsAppButton } from "@/src/components/WhatsAppButton";
@@ -20,16 +21,33 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 
 export const ArticlesPageContent: React.FC = () => {
+  const [articles, setArticles] = useState<LegalArticle[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeArticle, setActiveArticle] = useState<LegalArticle | null>(null);
 
-  const categories = useMemo(() => {
-    return ["All", ...Array.from(new Set(siteConfig.articles.map((a) => a.category)))];
+  useEffect(() => {
+    const unsubscribe = subscribeToPublishedArticles(
+      (loaded) => {
+        setArticles(loaded);
+        setIsLoading(false);
+      },
+      () => {
+        setIsLoading(false);
+      }
+    );
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
+  const categories = useMemo(() => {
+    return ["All", ...Array.from(new Set(articles.map((a) => a.category)))];
+  }, [articles]);
+
   const filteredArticles = useMemo(() => {
-    return siteConfig.articles.filter((article) => {
+    return articles.filter((article) => {
       const matchesCategory =
         selectedCategory === "All" || article.category === selectedCategory;
       const query = searchQuery.trim().toLowerCase();
@@ -42,7 +60,7 @@ export const ArticlesPageContent: React.FC = () => {
 
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [articles, selectedCategory, searchQuery]);
 
   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsApp}?text=${encodeURIComponent(
     `Hello ${siteConfig.name} (${siteConfig.firmName}), I read your legal articles and would like to request a consultation.`
@@ -98,8 +116,8 @@ export const ArticlesPageContent: React.FC = () => {
                 const isSelected = selectedCategory === cat;
                 const count =
                   cat === "All"
-                    ? siteConfig.articles.length
-                    : siteConfig.articles.filter((a) => a.category === cat).length;
+                    ? articles.length
+                    : articles.filter((a) => a.category === cat).length;
 
                 return (
                   <button
@@ -134,7 +152,7 @@ export const ArticlesPageContent: React.FC = () => {
             {/* Results Counter */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-6 mb-8 border-b border-neutral-200">
               <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Showing {filteredArticles.length} of {siteConfig.articles.length} Publications
+                Showing {filteredArticles.length} of {articles.length} Publications
               </span>
               {(selectedCategory !== "All" || searchQuery) && (
                 <button
@@ -149,24 +167,33 @@ export const ArticlesPageContent: React.FC = () => {
               )}
             </div>
 
-            {filteredArticles.length === 0 ? (
+            {isLoading ? (
+              <div className="bg-white rounded-md border border-neutral-200 p-10 text-center max-w-xl mx-auto">
+                <div className="w-8 h-8 border-2 border-[#B08D57] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                <p className="text-sm text-neutral-600">Loading published legal briefings...</p>
+              </div>
+            ) : filteredArticles.length === 0 ? (
               <div className="bg-white rounded-md border border-neutral-200 p-6 sm:p-12 text-center max-w-xl mx-auto">
                 <BookOpen className="w-12 h-12 text-neutral-400 mx-auto mb-4" />
                 <h3 className="font-serif-heading text-2xl font-bold text-neutral-900 mb-2">
-                  No Articles Found
+                  {articles.length === 0 ? "No Legal Articles Published Yet" : "No Articles Found"}
                 </h3>
                 <p className="text-sm text-neutral-600 mb-6">
-                  We could not find any legal publications matching &ldquo;{searchQuery}&rdquo; in {selectedCategory}.
+                  {articles.length === 0
+                    ? "New legal briefings and statutory analyses published by RCM LAW CHAMBERS will appear here in real time."
+                    : `We could not find any legal publications matching "${searchQuery}" in ${selectedCategory}.`}
                 </p>
-                <button
-                  onClick={() => {
-                    setSelectedCategory("All");
-                    setSearchQuery("");
-                  }}
-                  className="px-5 py-2.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded border border-[#B08D57] hover:bg-neutral-900 transition-colors"
-                >
-                  View All Publications
-                </button>
+                {articles.length > 0 && (
+                  <button
+                    onClick={() => {
+                      setSelectedCategory("All");
+                      setSearchQuery("");
+                    }}
+                    className="px-5 py-2.5 bg-black text-white text-xs font-semibold uppercase tracking-wider rounded border border-[#B08D57] hover:bg-neutral-900 transition-colors"
+                  >
+                    View All Publications
+                  </button>
+                )}
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
