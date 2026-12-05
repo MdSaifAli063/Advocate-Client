@@ -245,6 +245,12 @@ export const Footer: React.FC = () => {
             <span className="text-neutral-400">
               High Court &bull; KAT &bull; All Tribunals &bull; Trial Courts
             </span>
+            <Link
+              href="/admin"
+              className="text-neutral-500 hover:text-[#C5A880] transition-colors"
+            >
+              Chambers Admin
+            </Link>
             <button
               onClick={scrollToTop}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 hover:border-[#B08D57]/60 transition-all cursor-pointer"

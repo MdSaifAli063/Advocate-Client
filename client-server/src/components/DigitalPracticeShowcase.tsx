@@ -1,8 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { siteConfig, SampleEnquiry } from "@/src/data/siteConfig";
+import {
+  findEnquiryWithFallback,
+  subscribeToEnquiry,
+} from "@/src/lib/chambersData";
 import {
   Globe,
   UserCheck,
@@ -35,34 +39,46 @@ export const DigitalPracticeShowcase: React.FC = () => {
   const [searchRef, setSearchRef] = useState<string>("");
   const [trackedResult, setTrackedResult] = useState<SampleEnquiry | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
 
-  const handleTrack = (e: React.FormEvent) => {
+  const trackedRefId = trackedResult?.refId || null;
+  useEffect(() => {
+    if (!trackedRefId) return;
+    const unsubscribe = subscribeToEnquiry(trackedRefId, (liveMatch) => {
+      if (liveMatch) {
+        setTrackedResult(liveMatch);
+      }
+    });
+    return () => {
+      unsubscribe();
+    };
+  }, [trackedRefId]);
+
+  const handleTrack = async (e: React.FormEvent) => {
     e.preventDefault();
     setSearchError(null);
 
     const query = searchRef.trim().toUpperCase();
     if (!query) {
-      setSearchError("Please enter a valid Reference ID (e.g. RCM-2026-104)");
+      setSearchError("Please enter a valid Reference ID.");
       return;
     }
 
-    const found = siteConfig.sampleEnquiries.find(
-      (item) => item.refId.toUpperCase() === query
-    );
+    setIsSearching(true);
+    try {
+      const found = await findEnquiryWithFallback(query);
 
-    if (found) {
-      setTrackedResult(found);
-    } else {
-      setSearchError(`No active record found for "${searchRef}". Try sample ID: RCM-2026-104 or RCM-2026-119`);
-      setTrackedResult(null);
+      if (found) {
+        setTrackedResult(found);
+      } else {
+        setSearchError(
+          `No active record found for "${searchRef}". Please verify your Reference ID or contact RCM LAW CHAMBERS.`
+        );
+        setTrackedResult(null);
+      }
+    } finally {
+      setIsSearching(false);
     }
-  };
-
-  const loadSample = (refId: string) => {
-    setSearchRef(refId);
-    setSearchError(null);
-    const found = siteConfig.sampleEnquiries.find((item) => item.refId === refId);
-    if (found) setTrackedResult(found);
   };
 
   return (
@@ -195,20 +211,18 @@ export const DigitalPracticeShowcase: React.FC = () => {
               </p>
 
               <div className="text-xs text-neutral-400 space-y-2 mb-6 bg-neutral-950/70 p-4 rounded border border-neutral-800">
-                <span className="text-neutral-200 font-semibold block mb-1">
-                  Try Sample Demonstration Reference IDs:
+                <span className="text-neutral-200 font-semibold block">
+                  Confidential Chamber Docket Lookup
                 </span>
-                <div className="flex flex-wrap gap-2">
-                  {siteConfig.sampleEnquiries.map((sample) => (
-                    <button
-                      key={sample.refId}
-                      onClick={() => loadSample(sample.refId)}
-                      className="px-2.5 py-1 bg-neutral-800 hover:bg-neutral-700 text-white rounded text-xs border border-neutral-700 transition-colors"
-                    >
-                      {sample.refId}
-                    </button>
-                  ))}
-                </div>
+                <p className="leading-relaxed">
+                  Use the exact Reference ID issued by RCM LAW CHAMBERS after your consultation or filing.
+                </p>
+                <Link
+                  href="/track-enquiry"
+                  className="inline-flex items-center gap-1.5 text-[#B08D57] hover:underline font-semibold pt-1"
+                >
+                  <span>Open Dedicated Tracking Portal →</span>
+                </Link>
               </div>
             </div>
 
@@ -220,16 +234,17 @@ export const DigitalPracticeShowcase: React.FC = () => {
                     type="text"
                     value={searchRef}
                     onChange={(e) => setSearchRef(e.target.value)}
-                    placeholder="Enter Reference ID (e.g. RCM-2026-104)"
+                    placeholder="Enter your Reference ID"
                     className="w-full px-4 py-3 bg-neutral-950 border border-neutral-700 rounded text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-white text-black font-semibold text-xs uppercase tracking-wider rounded hover:bg-neutral-200 transition-colors shrink-0 flex items-center justify-center gap-2"
+                  disabled={isSearching}
+                  className="px-6 py-3 bg-white text-black font-semibold text-xs uppercase tracking-wider rounded hover:bg-neutral-200 disabled:bg-neutral-400 transition-colors shrink-0 flex items-center justify-center gap-2"
                 >
                   <Search className="w-4 h-4" />
-                  <span>Check Status</span>
+                  <span>{isSearching ? "Checking..." : "Check Status"}</span>
                 </button>
               </form>
 
