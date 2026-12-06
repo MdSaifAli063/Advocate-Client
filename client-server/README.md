@@ -12,7 +12,7 @@ A high-contrast **Black, White, Grey & Antique Gold** digital law practice platf
 - **Courts & Forums:** All Trial Courts, All Tribunals, KAT (Karnataka Administrative & Appellate Tribunal), and High Court
 - **Chambers Address:** 2nd Floor, Opp. Shrike Bus Stop, K.S. Town, Bengaluru – 560060
 - **Phone / WhatsApp:** `+91 90352 11338`
-- **Email:** `rclawchambers33@gmail.com`
+- **Email:** `rcmlawchambers33@gmail.com`
 
 ---
 
@@ -65,8 +65,8 @@ Copy `env.local` to `.env.local` locally or set these in **Vercel Project Settin
 | Variable | Required | Description | Default |
 | :--- | :--- | :--- | :--- |
 | `RESEND_API_KEY` | **Yes** | API key from [Resend Dashboard](https://resend.com/api-keys) | *(Required to send emails)* |
-| `RESEND_TO_EMAIL` | Optional | Destination chambers email inbox | `rclawchambers33@gmail.com` |
-| `RESEND_FROM_EMAIL` | Optional | Sender address (`onboarding@resend.dev` for testing, or verified domain sender like `RCM LAW CHAMBERS <appointments@rcmlawchambers.in>`) | `RCM LAW CHAMBERS <onboarding@resend.dev>` |
+| `RESEND_TO_EMAIL` | Optional | Destination chambers email inbox | `rcmlawchambers33@gmail.com` |
+| `RESEND_FROM_EMAIL` | Optional | Sender address (`onboarding@resend.dev` for testing, or verified domain sender like `RCM LAW CHAMBERS <appointments@rcmlawchambers.com>`) | `RCM LAW CHAMBERS <onboarding@resend.dev>` |
 | `RESEND_SEND_CLIENT_CONFIRMATION` | Optional | Set `true` after verifying a custom domain in Resend to also send receipt emails to clients | `false` |
 | `NEXT_PUBLIC_FIREBASE_API_KEY` | **Yes (Admin/DB)** | Firebase Web App API key from [Firebase Console](https://console.firebase.google.com) | *(Required for Admin & Firestore)* |
 | `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | **Yes (Admin/DB)** | Firebase Auth domain (`<project>.firebaseapp.com`) | *(Required for Admin & Firestore)* |
@@ -74,14 +74,14 @@ Copy `env.local` to `.env.local` locally or set these in **Vercel Project Settin
 | `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` | Optional | Firebase Storage bucket | *(Optional)* |
 | `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Optional | Firebase Messaging sender ID | *(Optional)* |
 | `NEXT_PUBLIC_FIREBASE_APP_ID` | **Yes (Admin/DB)** | Firebase Web App ID | *(Required for Admin & Firestore)* |
-| `NEXT_PUBLIC_ADMIN_EMAILS` | Optional | Comma-separated allowlist of Admin email addresses permitted in `/admin` | `rclawchambers33@gmail.com` |
+| `NEXT_PUBLIC_ADMIN_EMAILS` | Optional | Comma-separated allowlist of Admin email addresses permitted in `/admin` | `rcmlawchambers33@gmail.com` |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | Optional | Optional external form endpoint override | `/api/consultation` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | Direct WhatsApp number with country code (digits only) | `919035211338` |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Custom canonical domain for OpenGraph metadata (auto-uses `VERCEL_URL` on Vercel) | `https://rcmlawchambers.in` |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Custom canonical domain for OpenGraph metadata (auto-uses `VERCEL_URL` on Vercel) | `https://rcmlawchambers.com` |
 
 ### Firebase Admin Portal Setup (`/admin`)
 1. Open [Firebase Console](https://console.firebase.google.com), create a project, and add a **Web App**.
-2. Enable **Authentication → Sign-in method → Email/Password**, and create the Advocate Admin user (`rclawchambers33@gmail.com`).
+2. Enable **Authentication → Sign-in method → Email/Password**, and create the Advocate Admin user (`rcmlawchambers33@gmail.com`).
 3. Create a **Cloud Firestore** database (Collections used automatically: `articles`, `enquiries`, `consultations`).
 4. Paste the security rules from [`firestore.rules`](./firestore.rules) into **Firestore Database → Rules** and publish them.
 5. Add the `NEXT_PUBLIC_FIREBASE_*` and `NEXT_PUBLIC_ADMIN_EMAILS` environment variables to `.env.local` (or Vercel Environment Variables).

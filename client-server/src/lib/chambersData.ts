@@ -8,7 +8,6 @@ import {
   deleteDoc,
   query,
   orderBy,
-  where,
   onSnapshot,
   Unsubscribe,
 } from "firebase/firestore";
@@ -232,7 +231,7 @@ export async function findEnquiryWithFallback(
   rawRefId: string
 ): Promise<ManagedEnquiry | null> {
   const normalized = rawRefId.trim().toUpperCase();
-  if (!normalized) return null;
+  if (!normalized || !/^[A-Z0-9-]{4,40}$/.test(normalized)) return null;
 
   const db = getFirebaseDb();
   if (db && isFirebaseConfigured) {
@@ -241,18 +240,8 @@ export async function findEnquiryWithFallback(
       if (directSnap.exists()) {
         return normalizeEnquiry(directSnap.id, directSnap.data());
       }
-
-      const q = query(
-        collection(db, COLLECTIONS.enquiries),
-        where("refId", "==", normalized)
-      );
-      const querySnap = await getDocs(q);
-      if (!querySnap.empty) {
-        const first = querySnap.docs[0];
-        return normalizeEnquiry(first.id, first.data());
-      }
     } catch (error) {
-      console.warn("Firestore enquiry lookup error:", error);
+      console.warn("Case docket lookup error:", error);
     }
   }
 

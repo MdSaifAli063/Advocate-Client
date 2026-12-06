@@ -485,7 +485,7 @@ export const siteConfig: SiteConfig = {
     address: "2nd Floor, Opp. Shrike Bus Stop, K.S. Town, Bengaluru – 560060",
     phone: "+91 90352 11338",
     phoneRaw: "919035211338",
-    email: "rclawchambers33@gmail.com",
+    email: "rcmlawchambers33@gmail.com",
     whatsApp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919035211338",
     whatsAppMessage:
       "Hello Adv. R. Chidananda Murthy (RCM LAW CHAMBERS), I would like to consult regarding a legal matter.",

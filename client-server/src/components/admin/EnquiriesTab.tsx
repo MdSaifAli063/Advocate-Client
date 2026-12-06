@@ -215,10 +215,10 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
         <div className="bg-white rounded-lg border border-neutral-200 p-10 text-center">
           <FolderSearch className="w-10 h-10 text-neutral-300 mx-auto mb-3" />
           <h3 className="font-serif-heading text-xl font-bold text-neutral-900">
-            No Live Case Dockets in Firestore
+            No Live Case Dockets Yet
           </h3>
           <p className="text-xs sm:text-sm text-neutral-500 mt-1 mb-5 max-w-md mx-auto">
-            Click &ldquo;New Case Docket&rdquo; to publish a client tracking file, or click &ldquo;Seed Demo Dockets&rdquo; to load editable sample files.
+            Click &ldquo;New Case Docket&rdquo; to publish a live client tracking file.
           </p>
         </div>
       ) : (
@@ -285,30 +285,30 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
 
       {/* Case Docket Editor Modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4">
           <form
             onSubmit={handleSave}
-            className="bg-white rounded-lg border border-[#B08D57]/60 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            className="bg-white rounded-lg border border-[#B08D57]/60 max-w-3xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl"
           >
-            <div className="bg-black text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10 border-b border-neutral-800">
-              <div>
+            <div className="bg-black text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 sticky top-0 z-10 border-b border-neutral-800">
+              <div className="min-w-0">
                 <span className="text-[11px] uppercase tracking-widest text-[#B08D57] font-semibold block">
                   Case Docket Editor
                 </span>
-                <h3 className="font-serif-heading text-xl font-bold">
+                <h3 className="font-serif-heading text-lg sm:text-xl font-bold truncate">
                   {editing.refId || "New Case Reference"}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-neutral-800"
+                className="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-neutral-800 shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-5 text-sm">
+            <div className="p-4 sm:p-6 space-y-5 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5">
@@ -583,18 +583,18 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-neutral-200 flex justify-end gap-3">
+              <div className="pt-4 border-t border-neutral-200 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setEditing(null)}
-                  className="px-4 py-2.5 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-semibold uppercase tracking-wider"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-semibold uppercase tracking-wider"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded bg-black hover:bg-neutral-900 text-white border border-[#B08D57] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded bg-black hover:bg-neutral-900 text-white border border-[#B08D57] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2"
                 >
                   <Save className="w-4 h-4 text-[#B08D57]" />
                   <span>{isSaving ? "Saving..." : "Save Case Docket"}</span>

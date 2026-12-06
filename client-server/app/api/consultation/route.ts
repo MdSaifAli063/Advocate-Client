@@ -215,9 +215,53 @@ async function saveConsultationToFirestore(
   }
 }
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const ipSubmissionLog = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (ipSubmissionLog.get(ip) || []).filter(
+    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
+  );
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    ipSubmissionLog.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  ipSubmissionLog.set(ip, recent);
+  return false;
+}
+
 export async function POST(request: Request) {
   try {
-    const rawBody = await request.json();
+    const forwardedFor = request.headers.get("x-forwarded-for");
+    const clientIp =
+      forwardedFor?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+
+    if (isRateLimited(clientIp)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "Too many consultation requests submitted in a short window. Please wait a few minutes or call +91 90352 11338 directly.",
+        },
+        { status: 429 }
+      );
+    }
+
+    let rawBody: unknown;
+    try {
+      rawBody = await request.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, error: "Invalid JSON request payload." },
+        { status: 400 }
+      );
+    }
+
     const parsed = consultationSchema.safeParse(rawBody);
 
     if (!parsed.success) {
@@ -249,7 +293,7 @@ export async function POST(request: Request) {
         {
           success: false,
           error:
-            "Consultation service is awaiting API key configuration (RESEND_API_KEY or Firebase). Please call +91 90352 11338 or WhatsApp our chambers directly.",
+            "Consultation service is currently unavailable. Please call +91 90352 11338 or WhatsApp RCM LAW CHAMBERS directly.",
         },
         { status: 503 }
       );

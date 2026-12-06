@@ -2,35 +2,43 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Helper: signed-in Firebase Auth administrator
+    // Helper: signed-in authenticated administrator
     function isSignedInAdmin() {
       return request.auth != null;
     }
 
-    // Legal Articles: Publicly readable, Admin write-only
+    // Legal Articles: Only published articles are publicly readable; drafts & writes are Admin-only
     match /articles/{articleId} {
-      allow read: if true;
+      allow read: if resource.data.published != false || isSignedInAdmin();
       allow create, update, delete: if isSignedInAdmin();
     }
 
-    // Case Tracking Dockets: Publicly queryable by Reference ID, Admin write-only
+    // Case Tracking Dockets: Single-document lookup by exact Reference ID only; listing all dockets is Admin-only
     match /enquiries/{refId} {
-      allow read: if true;
-      allow create, update, delete: if isSignedInAdmin();
+      allow get: if true;
+      allow list, create, update, delete: if isSignedInAdmin();
     }
 
-    // Consultation Requests: Public intake submission allowed, only Admin can read/manage
+    // Consultation Requests: Validated public intake submission allowed (status locked to 'New'); only Admin can read/manage
     match /consultations/{consultationId} {
       allow create: if request.resource.data.keys().hasAll([
-        'refId',
-        'fullName',
-        'phone',
-        'email',
-        'matterType',
-        'message',
-        'status',
-        'createdAt'
-      ]);
+          'refId',
+          'fullName',
+          'phone',
+          'email',
+          'matterType',
+          'message',
+          'status',
+          'createdAt'
+        ])
+        && request.resource.data.status == 'New'
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 2500;
       allow read, update, delete: if isSignedInAdmin();
     }
   }

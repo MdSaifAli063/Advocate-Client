@@ -332,26 +332,26 @@ export const ConsultationsTab: React.FC<ConsultationsTabProps> = ({
 
       {/* Detailed Consultation Modal */}
       {selected && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg border border-[#B08D57]/60 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div className="bg-black text-white px-6 py-5 flex items-center justify-between sticky top-0 z-10 border-b border-neutral-800">
-              <div>
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4">
+          <div className="bg-white rounded-lg border border-[#B08D57]/60 max-w-2xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl">
+            <div className="bg-black text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sticky top-0 z-10 border-b border-neutral-800">
+              <div className="min-w-0">
                 <span className="text-[11px] font-mono text-[#B08D57] uppercase tracking-wider block">
                   {selected.refId}
                 </span>
-                <h3 className="font-serif-heading text-xl font-bold">
+                <h3 className="font-serif-heading text-lg sm:text-xl font-bold truncate">
                   {selected.fullName}
                 </h3>
               </div>
               <button
                 onClick={() => setSelected(null)}
-                className="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-neutral-800"
+                className="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-neutral-800 shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-6 text-sm">
+            <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-neutral-50 p-4 rounded border border-neutral-200 text-xs">
                 <div>
                   <span className="text-neutral-500 block">Matter Category</span>
