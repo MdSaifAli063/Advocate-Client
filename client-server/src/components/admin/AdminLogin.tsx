@@ -43,13 +43,13 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ authError }) => {
     setResetSent(false);
 
     if (!isFirebaseConfigured) {
-      setError("Firebase environment variables are not configured yet.");
+      setError("Chambers portal credentials are not configured yet.");
       return;
     }
 
     const auth = getFirebaseAuth();
     if (!auth) {
-      setError("Unable to initialize Firebase Authentication.");
+      setError("Unable to initialize Chambers authentication service.");
       return;
     }
 
@@ -129,20 +129,20 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ authError }) => {
               Chambers Admin Console
             </h1>
             <p className="text-xs text-neutral-400 mt-1.5">
-              Secured by Firebase Authentication &bull; {siteConfig.name}
+              Encrypted Chambers Portal &bull; {siteConfig.name}
             </p>
           </div>
 
           <div className="p-6 sm:p-8">
-            {/* Firebase Keys Missing Setup Banner */}
+            {/* Portal Keys Missing Setup Banner */}
             {!isFirebaseConfigured && (
               <div className="mb-6 p-4 bg-amber-50 border border-amber-300 rounded-md text-xs text-amber-900 space-y-2">
                 <div className="flex items-center gap-2 font-bold">
                   <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
-                  <span>Firebase Configuration Pending</span>
+                  <span>Portal Configuration Pending</span>
                 </div>
                 <p className="leading-relaxed">
-                  Add your Firebase Web App credentials to{" "}
+                  Add your Chambers Portal environment variables to{" "}
                   <code className="bg-amber-100 px-1 py-0.5 rounded font-mono">.env.local</code>{" "}
                   (or Vercel Environment Variables) to activate authentication and database sync:
                 </p>

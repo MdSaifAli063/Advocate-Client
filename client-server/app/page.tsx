@@ -10,10 +10,28 @@ import { FAQ } from "@/src/components/FAQ";
 import { ContactSection } from "@/src/components/ContactSection";
 import { Footer } from "@/src/components/Footer";
 import { WhatsAppButton } from "@/src/components/WhatsAppButton";
+import { siteConfig } from "@/src/data/siteConfig";
 
 export default function Home() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: siteConfig.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <div className="relative min-h-screen flex flex-col bg-white overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       {/* 1. Sticky Navbar */}
       <Navbar />
 

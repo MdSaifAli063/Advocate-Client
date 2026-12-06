@@ -71,7 +71,7 @@ export const AdminPortal: React.FC = () => {
       toast.error(
         err instanceof Error
           ? err.message
-          : "Unable to load Firestore collections. Check your Firestore security rules."
+          : "Unable to load chamber records. Please verify portal permissions."
       );
     } finally {
       setIsSyncing(false);
@@ -109,7 +109,7 @@ export const AdminPortal: React.FC = () => {
     const handleErr = (err: Error) => {
       toast.error(
         err.message ||
-          "Unable to sync Firestore collections. Check your Firestore security rules."
+          "Unable to sync chamber records in real time. Please verify portal permissions."
       );
     };
 
@@ -177,7 +177,7 @@ export const AdminPortal: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F9FAFB] flex flex-col lg:flex-row overflow-x-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-72 bg-black text-white flex-col justify-between border-r border-neutral-800 shrink-0">
         <div>
@@ -356,15 +356,46 @@ export const AdminPortal: React.FC = () => {
                 </button>
               );
             })}
+            <div className="pt-2 mt-2 border-t border-neutral-800 space-y-2">
+              <p className="px-2 text-[11px] text-neutral-400 truncate">
+                Signed in: <span className="text-neutral-200">{authUser.email}</span>
+              </p>
+              <div className="flex flex-wrap gap-2 px-1">
+                <Link
+                  href="/"
+                  target="_blank"
+                  className="px-2.5 py-1.5 rounded bg-neutral-900 text-neutral-300 text-[11px] inline-flex items-center gap-1"
+                >
+                  <span>Website</span>
+                  <ExternalLink className="w-3 h-3" />
+                </Link>
+                <Link
+                  href="/articles"
+                  target="_blank"
+                  className="px-2.5 py-1.5 rounded bg-neutral-900 text-neutral-300 text-[11px] inline-flex items-center gap-1"
+                >
+                  <span>Articles</span>
+                  <ExternalLink className="w-3 h-3" />
+                </Link>
+                <Link
+                  href="/track-enquiry"
+                  target="_blank"
+                  className="px-2.5 py-1.5 rounded bg-neutral-900 text-neutral-300 text-[11px] inline-flex items-center gap-1"
+                >
+                  <span>Tracking</span>
+                  <ExternalLink className="w-3 h-3" />
+                </Link>
+              </div>
+            </div>
           </div>
         )}
 
         {/* Active View Content */}
-        <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto min-w-0">
           {activeTab === "overview" && (
             <div className="space-y-8">
               {/* Metrics Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
                 <div className="bg-white p-6 rounded-lg border border-neutral-200 border-t-2 border-t-[#B08D57] shadow-2xs">
                   <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
                     New Consultations
@@ -397,7 +428,7 @@ export const AdminPortal: React.FC = () => {
                     {articles.length}
                   </p>
                   <span className="text-xs text-neutral-500 mt-1 block">
-                    Custom Firestore briefings
+                    Published legal briefings
                   </span>
                 </div>
 
@@ -407,11 +438,11 @@ export const AdminPortal: React.FC = () => {
                       Chambers Status
                     </span>
                     <p className="font-serif-heading text-2xl font-bold mt-2">
-                      Firebase Live
+                      System Live
                     </p>
                   </div>
                   <span className="text-[11px] text-neutral-400 mt-2">
-                    Auth &amp; Firestore Synchronized
+                    Real-Time Portal Synchronized
                   </span>
                 </div>
               </div>

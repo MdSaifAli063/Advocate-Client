@@ -21,6 +21,7 @@ export const Footer: React.FC = () => {
     { label: "Track Enquiry", href: "/track-enquiry" },
     { label: "FAQ", href: "/#faq" },
     { label: "Book Consultation", href: "/#contact-form" },
+    { label: "Legal & Privacy", href: "/legal" },
   ];
 
   const domainHighlights = [
@@ -241,15 +242,24 @@ export const Footer: React.FC = () => {
             &copy; {new Date().getFullYear()} {siteConfig.firmName} ({siteConfig.name}). All rights reserved.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-5">
-            <span className="text-neutral-400">
-              High Court &bull; KAT &bull; All Tribunals &bull; Trial Courts
-            </span>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             <Link
-              href="/admin"
-              className="text-neutral-500 hover:text-[#C5A880] transition-colors"
+              href="/legal#privacy-policy"
+              className="text-neutral-400 hover:text-[#C5A880] transition-colors"
             >
-              Chambers Admin
+              Privacy Policy
+            </Link>
+            <Link
+              href="/legal#terms-of-use"
+              className="text-neutral-400 hover:text-[#C5A880] transition-colors"
+            >
+              Terms of Use
+            </Link>
+            <Link
+              href="/legal#bci-disclaimer"
+              className="text-neutral-400 hover:text-[#C5A880] transition-colors"
+            >
+              Legal &amp; BCI Disclaimer
             </Link>
             <button
               onClick={scrollToTop}
