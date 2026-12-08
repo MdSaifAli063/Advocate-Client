@@ -11,7 +11,6 @@ export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,14 +21,14 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const navLinks = [
-    { label: "Home", href: isHome ? "#home" : "/#home", isPage: false },
-    { label: "About", href: isHome ? "#about" : "/#about", isPage: false },
-    { label: "Practice Areas", href: isHome ? "#practice-areas" : "/#practice-areas", isPage: false },
-    { label: "Platform", href: isHome ? "#digital-practice" : "/#digital-practice", isPage: false },
-    { label: "Articles", href: "/articles", isPage: true },
-    { label: "Experience", href: isHome ? "#experience" : "/#experience", isPage: false },
-    { label: "FAQ", href: isHome ? "#faq" : "/#faq", isPage: false },
-    { label: "Contact", href: isHome ? "#contact" : "/#contact", isPage: false },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Practice Areas", href: "/practice-areas" },
+    { label: "Platform", href: "/platform" },
+    { label: "Articles", href: "/articles" },
+    { label: "Experience", href: "/experience" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
   ];
 
   return (
@@ -61,7 +60,7 @@ export const Navbar: React.FC = () => {
           {/* Desktop Navigation Links - with whitespace-nowrap so multi-word items never wrap */}
           <nav className="hidden lg:flex items-center gap-2 xl:gap-5 2xl:gap-7 shrink-0">
             {navLinks.map((link) => {
-              const isActive = link.isPage && pathname === link.href;
+              const isActive = pathname === link.href;
 
               return (
                 <Link
@@ -102,7 +101,7 @@ export const Navbar: React.FC = () => {
 
             {/* Primary Book Consultation Pill */}
             <Link
-              href={isHome ? "#contact-form" : "/#contact-form"}
+              href="/contact"
               className="inline-flex items-center justify-center px-3.5 xl:px-5 py-2 xl:py-2.5 text-[11px] xl:text-xs font-semibold uppercase tracking-wider text-white bg-black hover:bg-neutral-900 border border-[#B08D57] hover:border-[#C5A880] transition-all duration-200 rounded-full shadow-sm hover:shadow hover:scale-[1.02] whitespace-nowrap shrink-0"
             >
               Book Consultation
@@ -128,7 +127,7 @@ export const Navbar: React.FC = () => {
         <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-neutral-200 px-6 py-6 shadow-xl transition-all max-h-[calc(100vh-76px)] overflow-y-auto">
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => {
-              const isActive = link.isPage && pathname === link.href;
+              const isActive = pathname === link.href;
 
               return (
                 <Link
@@ -154,7 +153,7 @@ export const Navbar: React.FC = () => {
                 <span>Track Enquiry Status</span>
               </Link>
               <Link
-                href={isHome ? "#contact-form" : "/#contact-form"}
+                href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full text-center py-3 text-xs font-semibold uppercase tracking-wider text-white bg-black hover:bg-neutral-900 border border-[#B08D57] transition-colors rounded-full shadow-sm"
               >

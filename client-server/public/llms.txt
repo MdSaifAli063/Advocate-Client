@@ -3,8 +3,14 @@
 > RCM LAW CHAMBERS (Advocates & Legal Consultants), founded by Adv. R. Chidananda Murthy (B.A., LL.B., Advocate High Court), provides legal representation and advisory services across all Trial Courts, all Tribunals, the Karnataka Administrative Tribunal (KAT), and the High Court in Bengaluru, Karnataka, India.
 
 ## Official Website & Key Pages
-- Home & Consultation Portal: https://rcmlawchambers.com/
+- Home: https://rcmlawchambers.com/
+- About Adv. R. Chidananda Murthy: https://rcmlawchambers.com/about
+- Practice Areas & Courts: https://rcmlawchambers.com/practice-areas
+- Digital Law Practice Platform: https://rcmlawchambers.com/platform
 - Legal Articles & Case Briefings: https://rcmlawchambers.com/articles
+- Experience & Credentials: https://rcmlawchambers.com/experience
+- Frequently Asked Questions: https://rcmlawchambers.com/faq
+- Book Consultation & Contact: https://rcmlawchambers.com/contact
 - Case Enquiry Tracking Portal: https://rcmlawchambers.com/track-enquiry
 - Legal Disclaimer, Privacy Policy & Terms: https://rcmlawchambers.com/legal
 - Full Structured Chambers Profile: https://rcmlawchambers.com/llms-full.txt

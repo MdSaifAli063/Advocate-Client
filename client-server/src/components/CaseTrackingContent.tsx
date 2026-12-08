@@ -465,7 +465,7 @@ function CaseTrackingView() {
                     </a>
 
                     <Link
-                      href="/#contact-form"
+                      href="/contact"
                       className="w-full sm:w-auto px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-black hover:bg-neutral-900 text-white border border-[#B08D57] transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                     >
                       <span>Schedule Chamber Discussion</span>
@@ -544,7 +544,7 @@ function CaseTrackingView() {
               Submit your matter details through our consultation portal to receive an evaluation and an active chamber docket tracking reference.
             </p>
             <Link
-              href="/#contact-form"
+              href="/contact"
               className="inline-flex items-center justify-center px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-black hover:bg-neutral-900 border border-[#B08D57] rounded-full shadow-md transition-all hover:scale-105"
             >
               Book an Initial Consultation
