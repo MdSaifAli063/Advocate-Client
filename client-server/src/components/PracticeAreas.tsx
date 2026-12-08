@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { siteConfig, PracticeArea, CourtForum } from "@/src/data/siteConfig";
 import {
   ShieldAlert,
@@ -99,13 +100,13 @@ export const PracticeAreas: React.FC = () => {
 
                 {/* Card Action Link */}
                 <div className="pt-4 border-t border-neutral-200 flex items-center justify-between">
-                  <a
-                    href="#contact-form"
+                  <Link
+                    href="/contact"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-black hover:text-[#B08D57] transition-colors"
                   >
                     <span>Consult on this</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </Link>
                 </div>
               </motion.div>
             );
@@ -123,13 +124,13 @@ export const PracticeAreas: React.FC = () => {
                 All Types of Cases Across Trial Courts, Tribunals, KAT &amp; High Court
               </h3>
             </div>
-            <a
-              href="#contact-form"
+            <Link
+              href="/contact"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#C5A880] hover:text-white transition-colors shrink-0"
             >
               <span>Schedule Appearance Inquiry</span>
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

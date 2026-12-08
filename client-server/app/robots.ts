@@ -4,11 +4,26 @@ export default function robots(): MetadataRoute.Robots {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://rcmlawchambers.com";
 
+  const publicRoutes = [
+    "/",
+    "/about",
+    "/practice-areas",
+    "/platform",
+    "/articles",
+    "/experience",
+    "/faq",
+    "/contact",
+    "/track-enquiry",
+    "/legal",
+    "/llms.txt",
+    "/llms-full.txt",
+  ];
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/articles", "/track-enquiry", "/legal", "/llms.txt", "/llms-full.txt"],
+        allow: publicRoutes,
         disallow: ["/admin", "/admin/", "/api/"],
       },
       {
@@ -21,7 +36,7 @@ export default function robots(): MetadataRoute.Robots {
           "ClaudeBot",
           "Applebot-Extended",
         ],
-        allow: ["/", "/articles", "/track-enquiry", "/legal", "/llms.txt", "/llms-full.txt"],
+        allow: publicRoutes,
         disallow: ["/admin", "/admin/", "/api/"],
       },
     ],

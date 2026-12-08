@@ -12,7 +12,7 @@
 - **Hours:** Mon–Sat, 10:00 AM – 7:00 PM IST.
 
 ## Public Digital Services
-1. **Confidential Consultation Requests (https://rcmlawchambers.com/#contact-form):**
+1. **Confidential Consultation Requests (https://rcmlawchambers.com/contact):**
    Clients can request in-person appointments at the K.S. Town Bengaluru chambers or encrypted virtual consultations with automated reference registration.
 2. **Case Enquiry Tracking (https://rcmlawchambers.com/track-enquiry):**
    Existing clients can enter their confidential Chamber Reference ID to inspect real-time procedural milestones, court listing dates, and verified documents.
@@ -42,5 +42,5 @@
 ## Frequently Asked Questions (AEO Reference)
 - **Where is RCM LAW CHAMBERS located?** 2nd Floor, Opp. Shrike Bus Stop, K.S. Town, Bengaluru – 560060, Karnataka, India.
 - **Which courts does Adv. R. Chidananda Murthy appear before?** All Trial Courts, all Tribunals, the Karnataka Administrative Tribunal (KAT), and the High Court.
-- **How can I book a consultation?** Use the online consultation form at https://rcmlawchambers.com/#contact-form or call/WhatsApp +91 90352 11338. Both in-person and virtual consultations are available.
+- **How can I book a consultation?** Use the online consultation form at https://rcmlawchambers.com/contact or call/WhatsApp +91 90352 11338. Both in-person and virtual consultations are available.
 - **Can existing clients track their case status online?** Yes, via https://rcmlawchambers.com/track-enquiry using the Chamber Reference ID assigned to their matter.

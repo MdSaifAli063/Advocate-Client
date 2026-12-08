@@ -199,13 +199,13 @@ export const LegalArticles: React.FC = () => {
                 >
                   Close
                 </button>
-                <a
-                  href="#contact-form"
+                <Link
+                  href="/contact"
                   onClick={() => setActiveArticle(null)}
                   className="px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-black text-white hover:bg-neutral-800 transition-colors text-center"
                 >
                   Consult on this Matter
-                </a>
+                </Link>
               </div>
             </motion.div>
           </div>

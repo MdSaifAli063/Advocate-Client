@@ -295,7 +295,7 @@ export const LegalPageContent: React.FC = () => {
               </div>
 
               <Link
-                href="/#contact-form"
+                href="/contact"
                 className="px-6 py-3 rounded-full bg-black hover:bg-neutral-900 text-white border border-[#B08D57] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0"
               >
                 <span>Schedule Consultation</span>

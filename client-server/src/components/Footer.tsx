@@ -12,15 +12,15 @@ export const Footer: React.FC = () => {
   };
 
   const navLinks = [
-    { label: "Home", href: "/#home" },
-    { label: "About Counsel", href: "/#about" },
-    { label: "Practice Areas", href: "/#practice-areas" },
-    { label: "Digital Platform", href: "/#digital-practice" },
-    { label: "Experience", href: "/#experience" },
+    { label: "Home", href: "/" },
+    { label: "About Counsel", href: "/about" },
+    { label: "Practice Areas", href: "/practice-areas" },
+    { label: "Digital Platform", href: "/platform" },
+    { label: "Experience", href: "/experience" },
     { label: "Legal Articles", href: "/articles" },
     { label: "Track Enquiry", href: "/track-enquiry" },
-    { label: "FAQ", href: "/#faq" },
-    { label: "Book Consultation", href: "/#contact-form" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Book Consultation", href: "/contact" },
     { label: "Legal & Privacy", href: "/legal" },
   ];
 
@@ -177,7 +177,7 @@ export const Footer: React.FC = () => {
               {domainHighlights.map((item) => (
                 <Link
                   key={item}
-                  href="/#practice-areas"
+                  href="/practice-areas"
                   className="hover:text-white transition-colors flex items-start gap-1.5"
                 >
                   <span className="text-[#B08D57] shrink-0">&bull;</span>
@@ -244,22 +244,16 @@ export const Footer: React.FC = () => {
 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             <Link
-              href="/legal#privacy-policy"
+              href="/legal"
               className="text-neutral-400 hover:text-[#C5A880] transition-colors"
             >
-              Privacy Policy
+              Privacy Policy &amp; Terms
             </Link>
             <Link
-              href="/legal#terms-of-use"
+              href="/legal"
               className="text-neutral-400 hover:text-[#C5A880] transition-colors"
             >
-              Terms of Use
-            </Link>
-            <Link
-              href="/legal#bci-disclaimer"
-              className="text-neutral-400 hover:text-[#C5A880] transition-colors"
-            >
-              Legal &amp; BCI Disclaimer
+              BCI Legal Disclaimer
             </Link>
             <button
               onClick={scrollToTop}

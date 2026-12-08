@@ -282,7 +282,7 @@ export const ArticlesPageContent: React.FC = () => {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href="/#contact-form"
+                href="/contact"
                 className="w-full sm:w-auto px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-black hover:bg-neutral-900 border border-[#B08D57] transition-all rounded shadow-md"
               >
                 Book Chamber Appointment
@@ -373,7 +373,7 @@ export const ArticlesPageContent: React.FC = () => {
                   Close Briefing
                 </button>
                 <Link
-                  href="/#contact-form"
+                  href="/contact"
                   onClick={() => setActiveArticle(null)}
                   className="px-5 py-2.5 rounded text-xs font-semibold uppercase tracking-wider bg-black text-white hover:bg-neutral-900 border border-[#B08D57] transition-colors text-center shadow-sm"
                 >

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { siteConfig } from "@/src/data/siteConfig";
 import { ShieldCheck, ArrowRight, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
@@ -42,13 +43,13 @@ export const Hero: React.FC = () => {
 
             {/* Call to Actions */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mb-10 sm:mb-12">
-              <a
-                href="#contact-form"
+              <Link
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-black hover:bg-neutral-900 border border-[#B08D57] transition-all duration-300 rounded-full shadow-md group"
               >
                 <span>Book a Consultation</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
 
               <a
                 href={whatsappUrl}
