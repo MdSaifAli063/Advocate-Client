@@ -86,6 +86,7 @@ export const ContactSection: React.FC = () => {
         success?: boolean;
         refId?: string;
         emailDelivered?: boolean;
+        clientEmailDelivered?: boolean;
         error?: string;
       };
 
@@ -99,9 +100,12 @@ export const ContactSection: React.FC = () => {
       setGeneratedRefId(newRef);
 
       toast.success("Consultation Request Received", {
-        description: result.emailDelivered
-          ? `Reference ${newRef} emailed & logged with ${siteConfig.firmName}.`
-          : `Reference ${newRef} recorded in our chambers docket. Our office will contact you shortly.`,
+        description:
+          result.emailDelivered && result.clientEmailDelivered
+            ? `Reference ${newRef} emailed to you and ${siteConfig.firmName}.`
+            : result.emailDelivered
+            ? `Reference ${newRef} emailed & logged with ${siteConfig.firmName}.`
+            : `Reference ${newRef} recorded in our chambers docket. Our office will contact you shortly.`,
         duration: 6000,
       });
 
