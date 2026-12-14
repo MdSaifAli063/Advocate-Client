@@ -77,7 +77,7 @@ Copy `env.local` to `.env.local` locally or set these in **Vercel Project Settin
 | `NEXT_PUBLIC_ADMIN_EMAILS` | Optional | Comma-separated allowlist of Admin email addresses permitted in `/admin` | `rcmlawchambers33@gmail.com` |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | Optional | Optional external form endpoint override | `/api/consultation` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | Direct WhatsApp number with country code (digits only) | `919035211338` |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Custom canonical domain for OpenGraph metadata (auto-uses `VERCEL_URL` on Vercel) | `https://rcmlawchambers.com` |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Custom canonical domain for OpenGraph metadata (auto-uses `VERCEL_URL` on Vercel) | `https://www.rcmlawchambers.com` |
 
 ### Firebase Admin Portal Setup (`/admin`)
 1. Open [Firebase Console](https://console.firebase.google.com), create a project, and add a **Web App**.

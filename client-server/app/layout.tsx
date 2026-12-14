@@ -20,7 +20,7 @@ const inter = Inter({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://rcmlawchambers.com";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.rcmlawchambers.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

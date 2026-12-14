@@ -22,7 +22,7 @@ function generateReferenceId(): string {
 }
 
 function getSiteOrigin(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://rcmlawchambers.com";
+  return process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.rcmlawchambers.com";
 }
 
 let cachedCrestBase64: string | null = null;
