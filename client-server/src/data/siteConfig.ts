@@ -53,6 +53,7 @@ export interface LegalArticle {
   category: string;
   readTime: string;
   date: string;
+  imageUrl?: string;
   summary: string;
   keyPoints: string[];
 }

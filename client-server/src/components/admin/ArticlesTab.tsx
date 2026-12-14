@@ -8,6 +8,7 @@ import {
   deleteAdminArticle,
   slugifyArticleId,
 } from "@/src/lib/chambersData";
+import { ConfirmModal } from "@/src/components/admin/ConfirmModal";
 import { toast } from "sonner";
 import {
   Plus,
@@ -18,6 +19,9 @@ import {
   X,
   Save,
   BookOpen,
+  ImagePlus,
+  Link2,
+  Upload,
 } from "lucide-react";
 
 interface ArticlesTabProps {
@@ -38,6 +42,44 @@ const PRESET_CATEGORIES = [
   "Document Verification",
 ];
 
+function compressImageToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Unable to read the selected image file."));
+    reader.onload = () => {
+      const img = new window.Image();
+      img.onerror = () => reject(new Error("Invalid or unsupported image file."));
+      img.onload = () => {
+        const maxWidth = 1200;
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const targetWidth = Math.round(img.width * scale);
+        const targetHeight = Math.round(img.height * scale);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("Canvas image processing unavailable."));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+        let quality = 0.84;
+        let dataUrl = canvas.toDataURL("image/jpeg", quality);
+        // Keep base64 compact for fast real-time delivery (< 450 KB)
+        while (dataUrl.length > 450_000 && quality > 0.45) {
+          quality -= 0.1;
+          dataUrl = canvas.toDataURL("image/jpeg", quality);
+        }
+        resolve(dataUrl);
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function createBlankArticle(): ManagedArticle {
   const monthYear = new Date().toLocaleDateString("en-IN", {
     month: "short",
@@ -50,6 +92,7 @@ function createBlankArticle(): ManagedArticle {
     category: "Civil Law",
     readTime: "5 min read",
     date: monthYear,
+    imageUrl: "",
     summary: "",
     keyPoints: [""],
     published: true,
@@ -62,8 +105,12 @@ export const ArticlesTab: React.FC<ArticlesTabProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [editing, setEditing] = useState<ManagedArticle | null>(null);
+  const [imageMode, setImageMode] = useState<"upload" | "link">("upload");
+  const [isProcessingImage, setIsProcessingImage] = useState(false);
   const [isNew, setIsNew] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<ManagedArticle | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -78,15 +125,41 @@ export const ArticlesTab: React.FC<ArticlesTabProps> = ({
 
   const openNew = () => {
     setIsNew(true);
+    setImageMode("upload");
     setEditing(createBlankArticle());
   };
 
   const openEdit = (article: ManagedArticle) => {
     setIsNew(false);
+    setImageMode(
+      article.imageUrl && !article.imageUrl.startsWith("data:") ? "link" : "upload"
+    );
     setEditing({
       ...article,
+      imageUrl: article.imageUrl || "",
       keyPoints: article.keyPoints.length > 0 ? article.keyPoints : [""],
     });
+  };
+
+  const handleImageFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editing) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select a valid image file (JPG, PNG, or WebP).");
+      return;
+    }
+
+    setIsProcessingImage(true);
+    try {
+      const compressed = await compressImageToDataUrl(file);
+      setEditing({ ...editing, imageUrl: compressed });
+      toast.success("Article image uploaded and optimized");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to process image");
+    } finally {
+      setIsProcessingImage(false);
+      e.target.value = "";
+    }
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -114,14 +187,18 @@ export const ArticlesTab: React.FC<ArticlesTabProps> = ({
     }
   };
 
-  const handleDelete = async (id: string, title: string) => {
-    if (!window.confirm(`Delete article "${title}"?`)) return;
+  const executeDelete = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
     try {
-      await deleteAdminArticle(id);
+      await deleteAdminArticle(deleteTarget.id);
       toast.success("Article deleted");
+      setDeleteTarget(null);
       await onRefresh();
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Failed to delete article");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -199,13 +276,23 @@ export const ArticlesTab: React.FC<ArticlesTabProps> = ({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
           {filtered.map((article) => (
             <div
               key={article.id}
               className="bg-white rounded-lg border border-neutral-200 border-t-2 border-t-[#B08D57] p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-all"
             >
               <div className="space-y-2">
+                {article.imageUrl && (
+                  <div className="w-full h-36 rounded overflow-hidden border border-neutral-200 mb-2 bg-neutral-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={article.imageUrl}
+                      alt={article.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="px-2 py-0.5 rounded bg-neutral-100 border border-[#B08D57]/30 font-semibold text-neutral-800">
                     {article.category}
@@ -248,7 +335,7 @@ export const ArticlesTab: React.FC<ArticlesTabProps> = ({
                     <span>Edit</span>
                   </button>
                   <button
-                    onClick={() => handleDelete(article.id, article.title)}
+                    onClick={() => setDeleteTarget(article)}
                     className="p-1.5 rounded text-neutral-400 hover:text-red-600 hover:bg-red-50 border border-neutral-200"
                     title="Delete article"
                   >
@@ -377,6 +464,96 @@ export const ArticlesTab: React.FC<ArticlesTabProps> = ({
                 </label>
               </div>
 
+              {/* Featured Article Image: Upload File OR Paste Link */}
+              <div className="bg-neutral-50 p-4 rounded border border-neutral-200 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-neutral-800 flex items-center gap-1.5">
+                    <ImagePlus className="w-4 h-4 text-[#B08D57]" />
+                    <span>Featured Article Image (Optional)</span>
+                  </span>
+
+                  <div className="inline-flex rounded border border-neutral-300 bg-white p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setImageMode("upload")}
+                      className={`px-2.5 py-1 rounded text-[11px] font-semibold inline-flex items-center gap-1 transition-colors ${
+                        imageMode === "upload"
+                          ? "bg-black text-white"
+                          : "text-neutral-600 hover:text-black"
+                      }`}
+                    >
+                      <Upload className="w-3 h-3" />
+                      <span>Upload File</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setImageMode("link")}
+                      className={`px-2.5 py-1 rounded text-[11px] font-semibold inline-flex items-center gap-1 transition-colors ${
+                        imageMode === "link"
+                          ? "bg-black text-white"
+                          : "text-neutral-600 hover:text-black"
+                      }`}
+                    >
+                      <Link2 className="w-3 h-3" />
+                      <span>Image Link</span>
+                    </button>
+                  </div>
+                </div>
+
+                {imageMode === "upload" ? (
+                  <label className="flex flex-col items-center justify-center gap-1.5 px-4 py-4 bg-white border border-dashed border-neutral-300 hover:border-[#B08D57] rounded cursor-pointer transition-colors text-center">
+                    <Upload className="w-5 h-5 text-[#B08D57]" />
+                    <span className="text-xs font-semibold text-neutral-800">
+                      {isProcessingImage
+                        ? "Optimizing image..."
+                        : "Click to upload image from device (JPG, PNG, WebP)"}
+                    </span>
+                    <span className="text-[11px] text-neutral-500">
+                      Automatically resized &amp; compressed for fast loading
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/avif"
+                      onChange={handleImageFileUpload}
+                      disabled={isProcessingImage}
+                      className="hidden"
+                    />
+                  </label>
+                ) : (
+                  <div>
+                    <input
+                      type="url"
+                      value={editing.imageUrl?.startsWith("data:") ? "" : editing.imageUrl || ""}
+                      onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })}
+                      placeholder="https://example.com/legal-briefing-cover.jpg"
+                      className="w-full px-3.5 py-2.5 bg-white border border-neutral-300 rounded text-xs focus:outline-none focus:border-black"
+                    />
+                    <span className="text-[11px] text-neutral-500 mt-1 block">
+                      Paste a direct HTTPS image URL
+                    </span>
+                  </div>
+                )}
+
+                {editing.imageUrl && (
+                  <div className="relative rounded overflow-hidden border border-neutral-300 bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={editing.imageUrl}
+                      alt="Article cover preview"
+                      className="w-full max-h-48 object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setEditing({ ...editing, imageUrl: "" })}
+                      className="absolute top-2 right-2 px-2.5 py-1 rounded bg-black/80 hover:bg-black text-white text-[11px] font-semibold inline-flex items-center gap-1"
+                    >
+                      <X className="w-3 h-3" />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5">
                   Briefing Summary *
@@ -444,6 +621,21 @@ export const ArticlesTab: React.FC<ArticlesTabProps> = ({
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        variant="danger"
+        title="Delete Legal Briefing"
+        description={
+          deleteTarget
+            ? `Permanently delete the article "${deleteTarget.title}"? It will be removed from /articles immediately.`
+            : ""
+        }
+        confirmLabel="Delete Article"
+        isLoading={isDeleting}
+        onConfirm={executeDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 };

@@ -8,6 +8,7 @@ import {
   deleteAdminEnquiry,
 } from "@/src/lib/chambersData";
 import { SampleEnquiry, CaseMilestone } from "@/src/data/siteConfig";
+import { ConfirmModal } from "@/src/components/admin/ConfirmModal";
 import { toast } from "sonner";
 import {
   Plus,
@@ -20,6 +21,14 @@ import {
   CheckCircle2,
   FolderSearch,
 } from "lucide-react";
+
+const PIPELINE_STAGES = [
+  { num: 1, short: "Intake", label: "Intake & Scrutiny" },
+  { num: 2, short: "Verification", label: "Document Verification" },
+  { num: 3, short: "Notice", label: "Notice / Pleadings" },
+  { num: 4, short: "Listing", label: "Court Listing & Process" },
+  { num: 5, short: "Order", label: "Arguments & Order" },
+] as const;
 
 interface EnquiriesTabProps {
   enquiries: ManagedEnquiry[];
@@ -69,6 +78,9 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [editing, setEditing] = useState<ManagedEnquiry | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [updatingStageRef, setUpdatingStageRef] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<ManagedEnquiry | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -103,14 +115,59 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
     }
   };
 
-  const handleDelete = async (refId: string) => {
-    if (!window.confirm(`Delete case tracking docket ${refId}?`)) return;
+  const handleQuickStageChange = async (
+    item: ManagedEnquiry,
+    nextStageNum: number
+  ) => {
+    if (updatingStageRef === item.refId) return;
+    const stageMeta = PIPELINE_STAGES.find((s) => s.num === nextStageNum);
+    if (!stageMeta) return;
+
+    const today = new Date().toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+
+    const nextStatus: SampleEnquiry["statusBadge"] =
+      nextStageNum === 5
+        ? "Completed"
+        : item.statusBadge === "Completed"
+        ? "Active"
+        : item.statusBadge;
+
+    setUpdatingStageRef(item.refId);
     try {
-      await deleteAdminEnquiry(refId);
-      toast.success(`Deleted ${refId}`);
+      await saveAdminEnquiry({
+        ...item,
+        stageNumber: nextStageNum,
+        stage: stageMeta.label,
+        statusBadge: nextStatus,
+        date: today,
+      });
+      toast.success(`${item.refId} moved to Stage 0${nextStageNum}`, {
+        description: stageMeta.label,
+      });
+      await onRefresh();
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to update stage");
+    } finally {
+      setUpdatingStageRef(null);
+    }
+  };
+
+  const executeDelete = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
+    try {
+      await deleteAdminEnquiry(deleteTarget.refId);
+      toast.success(`Deleted ${deleteTarget.refId}`);
+      setDeleteTarget(null);
       await onRefresh();
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Failed to delete");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -222,7 +279,7 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4">
           {filtered.map((item) => (
             <div
               key={item.refId}
@@ -249,6 +306,70 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
                   <strong>Stage:</strong> {item.stage}
                   {item.nextHearingDate ? ` • Next: ${item.nextHearingDate}` : ""}
                 </p>
+
+                {/* Interactive 5-Stage Procedural Pipeline */}
+                <div className="pt-2">
+                  <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-neutral-500 font-semibold mb-2">
+                    <span>Procedural Pipeline</span>
+                    <span className="text-[#B08D57]">
+                      Click stage to update live
+                    </span>
+                  </div>
+
+                  {/* Progress Track */}
+                  <div className="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden mb-2.5">
+                    <div
+                      className="h-full bg-[#B08D57] transition-all duration-300"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          Math.max(10, (item.stageNumber / (item.totalStages || 5)) * 100)
+                        )}%`,
+                      }}
+                    />
+                  </div>
+
+                  {/* 5 Stage Step Buttons */}
+                  <div className="grid grid-cols-5 gap-1.5">
+                    {PIPELINE_STAGES.map((st) => {
+                      const isDone = st.num < item.stageNumber;
+                      const isCurrent = st.num === item.stageNumber;
+                      const isBusy = updatingStageRef === item.refId;
+
+                      return (
+                        <button
+                          key={st.num}
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => void handleQuickStageChange(item, st.num)}
+                          title={`Set Stage 0${st.num}: ${st.label}`}
+                          className={`p-1.5 rounded border text-center transition-all flex flex-col items-center justify-center gap-0.5 ${
+                            isCurrent
+                              ? "bg-black text-white border-[#B08D57] shadow-xs"
+                              : isDone
+                              ? "bg-[#B08D57]/10 text-neutral-900 border-[#B08D57]/50 hover:bg-[#B08D57]/20"
+                              : "bg-neutral-50 text-neutral-500 border-neutral-200 hover:border-neutral-400 hover:text-neutral-800"
+                          }`}
+                        >
+                          <span
+                            className={`text-[10px] font-mono font-bold ${
+                              isCurrent
+                                ? "text-[#C5A880]"
+                                : isDone
+                                ? "text-[#B08D57]"
+                                : "text-neutral-400"
+                            }`}
+                          >
+                            0{st.num}
+                          </span>
+                          <span className="text-[10px] font-semibold leading-tight truncate w-full">
+                            {st.short}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
 
               <div className="pt-3 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2">
@@ -270,7 +391,7 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
                     <span>Edit</span>
                   </button>
                   <button
-                    onClick={() => handleDelete(item.refId)}
+                    onClick={() => setDeleteTarget(item)}
                     className="p-1.5 rounded text-neutral-400 hover:text-red-600 hover:bg-red-50 border border-neutral-200"
                     title="Delete docket"
                   >
@@ -405,16 +526,22 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
                   </label>
                   <select
                     value={editing.stageNumber}
-                    onChange={(e) =>
-                      setEditing({ ...editing, stageNumber: Number(e.target.value) })
-                    }
+                    onChange={(e) => {
+                      const num = Number(e.target.value);
+                      const stageMeta = PIPELINE_STAGES.find((s) => s.num === num);
+                      setEditing({
+                        ...editing,
+                        stageNumber: num,
+                        stage: stageMeta ? stageMeta.label : editing.stage,
+                      });
+                    }}
                     className="w-full px-3 py-2.5 bg-neutral-50 border border-neutral-300 rounded text-sm focus:outline-none focus:border-black"
                   >
-                    <option value={1}>01 — Intake &amp; Scrutiny</option>
-                    <option value={2}>02 — Document Verification</option>
-                    <option value={3}>03 — Notice / Pleadings</option>
-                    <option value={4}>04 — Court Listing &amp; Process</option>
-                    <option value={5}>05 — Arguments &amp; Order</option>
+                    {PIPELINE_STAGES.map((st) => (
+                      <option key={st.num} value={st.num}>
+                        0{st.num} — {st.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -604,6 +731,21 @@ export const EnquiriesTab: React.FC<EnquiriesTabProps> = ({
           </form>
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        variant="danger"
+        title="Delete Case Tracking Docket"
+        description={
+          deleteTarget
+            ? `Permanently delete docket ${deleteTarget.refId} (${deleteTarget.clientName})? Clients will no longer be able to track this reference.`
+            : ""
+        }
+        confirmLabel="Delete Docket"
+        isLoading={isDeleting}
+        onConfirm={executeDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 };
