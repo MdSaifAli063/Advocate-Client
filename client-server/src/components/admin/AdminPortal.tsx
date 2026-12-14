@@ -25,6 +25,7 @@ import { AdminLogin } from "@/src/components/admin/AdminLogin";
 import { ConsultationsTab } from "@/src/components/admin/ConsultationsTab";
 import { EnquiriesTab } from "@/src/components/admin/EnquiriesTab";
 import { ArticlesTab } from "@/src/components/admin/ArticlesTab";
+import { ConfirmModal } from "@/src/components/admin/ConfirmModal";
 import { toast } from "sonner";
 import {
   LayoutDashboard,
@@ -39,6 +40,8 @@ import {
   ArrowRight,
   Menu,
   X,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 
 type AdminTab = "overview" | "consultations" | "enquiries" | "articles";
@@ -50,11 +53,14 @@ export const AdminPortal: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const [consultations, setConsultations] = useState<ConsultationRecord[]>([]);
   const [enquiries, setEnquiries] = useState<ManagedEnquiry[]>([]);
   const [articles, setArticles] = useState<ManagedArticle[]>([]);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [confirmSignOutOpen, setConfirmSignOutOpen] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   const loadAllData = useCallback(async () => {
     setIsSyncing(true);
@@ -127,11 +133,17 @@ export const AdminPortal: React.FC = () => {
     };
   }, [authUser]);
 
-  const handleSignOut = async () => {
+  const executeSignOut = async () => {
     const auth = getFirebaseAuth();
     if (!auth) return;
-    await signOut(auth);
-    toast.info("Signed out of Admin Console");
+    setIsSigningOut(true);
+    try {
+      await signOut(auth);
+      setConfirmSignOutOpen(false);
+      toast.info("Signed out of Admin Console");
+    } finally {
+      setIsSigningOut(false);
+    }
   };
 
   if (!authReady) {
@@ -177,27 +189,53 @@ export const AdminPortal: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] flex flex-col lg:flex-row overflow-x-hidden">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-72 bg-black text-white flex-col justify-between border-r border-neutral-800 shrink-0">
+    <div className="min-h-screen bg-[#F9FAFB] flex flex-col lg:flex-row overflow-x-clip">
+      {/* Desktop Sticky Collapsible Sidebar */}
+      <aside
+        className={`hidden lg:flex lg:sticky lg:top-0 lg:h-screen overflow-y-auto bg-black text-white flex-col justify-between border-r border-neutral-800 shrink-0 transition-all duration-200 ${
+          sidebarCollapsed ? "lg:w-20" : "lg:w-72"
+        }`}
+      >
         <div>
-          {/* Brand Lockup */}
-          <div className="p-6 border-b border-neutral-800 flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full overflow-hidden bg-black shrink-0">
-              <BrandCrest className="w-full h-full" />
+          {/* Brand Lockup & Collapse Toggle */}
+          <div
+            className={`border-b border-neutral-800 flex items-center ${
+              sidebarCollapsed ? "p-4 flex-col gap-3" : "p-5 justify-between gap-2.5"
+            }`}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-black shrink-0">
+                <BrandCrest className="w-full h-full" />
+              </div>
+              {!sidebarCollapsed && (
+                <div className="min-w-0">
+                  <p className="font-serif-heading text-base font-bold text-white truncate">
+                    {siteConfig.firmName}
+                  </p>
+                  <span className="text-[10px] uppercase tracking-widest text-[#B08D57] font-semibold block">
+                    Chambers Admin Panel
+                  </span>
+                </div>
+              )}
             </div>
-            <div className="min-w-0">
-              <p className="font-serif-heading text-lg font-bold text-white truncate">
-                {siteConfig.firmName}
-              </p>
-              <span className="text-[10px] uppercase tracking-widest text-[#B08D57] font-semibold block">
-                Chambers Admin Panel
-              </span>
-            </div>
+
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed((prev) => !prev)}
+              className="p-1.5 rounded bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-[#C5A880] border border-neutral-800 transition-colors shrink-0"
+              title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            >
+              {sidebarCollapsed ? (
+                <PanelLeftOpen className="w-4 h-4" />
+              ) : (
+                <PanelLeftClose className="w-4 h-4" />
+              )}
+            </button>
           </div>
 
           {/* Nav Links */}
-          <nav className="p-4 space-y-1.5">
+          <nav className="p-3 space-y-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -206,22 +244,33 @@ export const AdminPortal: React.FC = () => {
                 <button
                   key={item.id}
                   onClick={() => selectTab(item.id)}
-                  className={`w-full px-4 py-3 rounded-md text-xs font-semibold uppercase tracking-wider flex items-center justify-between transition-all ${
+                  title={item.label}
+                  className={`w-full rounded-md text-xs font-semibold uppercase tracking-wider flex items-center transition-all relative ${
+                    sidebarCollapsed
+                      ? "px-2 py-3 justify-center"
+                      : "px-4 py-3 justify-between"
+                  } ${
                     isActive
                       ? "bg-neutral-900 text-white border border-[#B08D57]"
                       : "text-neutral-400 hover:text-white hover:bg-neutral-900/60 border border-transparent"
                   }`}
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex items-center gap-3 min-w-0">
                     <Icon
-                      className={`w-4 h-4 ${
+                      className={`w-4 h-4 shrink-0 ${
                         isActive ? "text-[#B08D57]" : "text-neutral-500"
                       }`}
                     />
-                    <span>{item.label}</span>
+                    {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
                   </span>
                   {item.badge !== undefined && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#B08D57] text-black text-[10px] font-bold">
+                    <span
+                      className={`${
+                        sidebarCollapsed
+                          ? "absolute top-1.5 right-1.5 px-1.5 py-0 text-[9px]"
+                          : "px-2 py-0.5 text-[10px]"
+                      } rounded-full bg-[#B08D57] text-black font-bold`}
+                    >
                       {item.badge}
                     </span>
                   )}
@@ -231,53 +280,76 @@ export const AdminPortal: React.FC = () => {
           </nav>
 
           {/* Public Portal Shortcuts */}
-          <div className="px-4 pt-4 mt-2 border-t border-neutral-800/80 space-y-1.5">
-            <span className="px-2 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 block mb-2">
-              Live Website Pages
-            </span>
+          <div className="px-3 pt-4 mt-2 border-t border-neutral-800/80 space-y-1.5">
+            {!sidebarCollapsed && (
+              <span className="px-2 text-[10px] font-semibold uppercase tracking-widest text-neutral-500 block mb-2">
+                Live Website Pages
+              </span>
+            )}
             <Link
               href="/"
               target="_blank"
-              className="px-3 py-2 rounded text-xs text-neutral-400 hover:text-white hover:bg-neutral-900 flex items-center justify-between"
+              title="Public Homepage"
+              className={`py-2 rounded text-xs text-neutral-400 hover:text-white hover:bg-neutral-900 flex items-center ${
+                sidebarCollapsed ? "px-2 justify-center" : "px-3 justify-between"
+              }`}
             >
-              <span>Public Homepage</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              {!sidebarCollapsed && <span>Public Homepage</span>}
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             </Link>
             <Link
               href="/articles"
               target="_blank"
-              className="px-3 py-2 rounded text-xs text-neutral-400 hover:text-white hover:bg-neutral-900 flex items-center justify-between"
+              title="Public Articles"
+              className={`py-2 rounded text-xs text-neutral-400 hover:text-white hover:bg-neutral-900 flex items-center ${
+                sidebarCollapsed ? "px-2 justify-center" : "px-3 justify-between"
+              }`}
             >
-              <span>Public Articles</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              {!sidebarCollapsed && <span>Public Articles</span>}
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             </Link>
             <Link
               href="/track-enquiry"
               target="_blank"
-              className="px-3 py-2 rounded text-xs text-neutral-400 hover:text-white hover:bg-neutral-900 flex items-center justify-between"
+              title="Public Enquiry Tracking"
+              className={`py-2 rounded text-xs text-neutral-400 hover:text-white hover:bg-neutral-900 flex items-center ${
+                sidebarCollapsed ? "px-2 justify-center" : "px-3 justify-between"
+              }`}
             >
-              <span>Public Enquiry Tracking</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              {!sidebarCollapsed && <span>Public Enquiry Tracking</span>}
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             </Link>
           </div>
         </div>
 
         {/* Bottom Logged-in User & Sign Out */}
-        <div className="p-4 border-t border-neutral-800 space-y-3">
-          <div className="px-3 py-2.5 bg-neutral-950 rounded border border-neutral-800">
-            <div className="flex items-center gap-2 text-[11px] text-[#B08D57] font-semibold uppercase tracking-wider mb-0.5">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Authenticated Admin</span>
+        <div className="p-3 border-t border-neutral-800 space-y-3">
+          {!sidebarCollapsed ? (
+            <div className="px-3 py-2.5 bg-neutral-950 rounded border border-neutral-800">
+              <div className="flex items-center gap-2 text-[11px] text-[#B08D57] font-semibold uppercase tracking-wider mb-0.5">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Authenticated Admin</span>
+              </div>
+              <p className="text-xs text-neutral-300 truncate">{authUser.email}</p>
             </div>
-            <p className="text-xs text-neutral-300 truncate">{authUser.email}</p>
-          </div>
+          ) : (
+            <div
+              className="py-2 bg-neutral-950 rounded border border-neutral-800 flex justify-center"
+              title={`Authenticated: ${authUser.email || "Admin"}`}
+            >
+              <ShieldCheck className="w-4 h-4 text-[#B08D57]" />
+            </div>
+          )}
 
           <button
-            onClick={handleSignOut}
-            className="w-full py-2.5 px-4 rounded bg-neutral-900 hover:bg-red-950/60 text-neutral-300 hover:text-red-200 border border-neutral-800 hover:border-red-800 text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+            onClick={() => setConfirmSignOutOpen(true)}
+            title="Sign Out"
+            className={`w-full py-2.5 rounded bg-neutral-900 hover:bg-red-950/60 text-neutral-300 hover:text-red-200 border border-neutral-800 hover:border-red-800 text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors ${
+              sidebarCollapsed ? "px-2" : "px-4"
+            }`}
           >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
+            <LogOut className="w-3.5 h-3.5 shrink-0" />
+            {!sidebarCollapsed && <span>Sign Out</span>}
           </button>
         </div>
       </aside>
@@ -320,7 +392,7 @@ export const AdminPortal: React.FC = () => {
             </button>
 
             <button
-              onClick={handleSignOut}
+              onClick={() => setConfirmSignOutOpen(true)}
               className="lg:hidden px-3 py-2 rounded bg-black text-white border border-[#B08D57] text-xs font-semibold uppercase tracking-wider"
             >
               Sign Out
@@ -391,7 +463,7 @@ export const AdminPortal: React.FC = () => {
         )}
 
         {/* Active View Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto min-w-0">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full min-w-0">
           {activeTab === "overview" && (
             <div className="space-y-8">
               {/* Metrics Row */}
@@ -517,6 +589,17 @@ export const AdminPortal: React.FC = () => {
           )}
         </main>
       </div>
+
+      <ConfirmModal
+        open={confirmSignOutOpen}
+        variant="signout"
+        title="Sign Out of Admin Console"
+        description={`Are you sure you want to end your authenticated session for ${authUser.email || "Chambers Admin"}?`}
+        confirmLabel="Sign Out"
+        isLoading={isSigningOut}
+        onConfirm={executeSignOut}
+        onCancel={() => setConfirmSignOutOpen(false)}
+      />
     </div>
   );
 };

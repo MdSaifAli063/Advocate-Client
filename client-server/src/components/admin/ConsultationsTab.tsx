@@ -9,6 +9,7 @@ import {
   deleteAdminConsultation,
   saveAdminEnquiry,
 } from "@/src/lib/chambersData";
+import { ConfirmModal } from "@/src/components/admin/ConfirmModal";
 import { toast } from "sonner";
 import {
   Search,
@@ -50,6 +51,8 @@ export const ConsultationsTab: React.FC<ConsultationsTabProps> = ({
   const [editStatus, setEditStatus] = useState<ConsultationStatus>("New");
   const [editNotes, setEditNotes] = useState<string>("");
   const [isSaving, setIsSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<ConsultationRecord | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const filtered = useMemo(() => {
     return consultations.filter((c) => {
@@ -167,15 +170,19 @@ export const ConsultationsTab: React.FC<ConsultationsTabProps> = ({
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm("Permanently remove this consultation record?")) return;
+  const executeDelete = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
     try {
-      await deleteAdminConsultation(id);
+      await deleteAdminConsultation(deleteTarget.id);
       toast.success("Consultation deleted");
-      if (selected?.id === id) setSelected(null);
+      if (selected?.id === deleteTarget.id) setSelected(null);
+      setDeleteTarget(null);
       await onRefresh();
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Failed to delete");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -317,7 +324,7 @@ export const ConsultationsTab: React.FC<ConsultationsTabProps> = ({
                     <span>Inspect &amp; Manage</span>
                   </button>
                   <button
-                    onClick={() => handleDelete(item.id)}
+                    onClick={() => setDeleteTarget(item)}
                     className="p-2 text-neutral-400 hover:text-red-600 hover:bg-red-50 rounded border border-neutral-200 transition-colors"
                     title="Delete consultation"
                   >
@@ -471,6 +478,21 @@ export const ConsultationsTab: React.FC<ConsultationsTabProps> = ({
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        variant="danger"
+        title="Delete Consultation Request"
+        description={
+          deleteTarget
+            ? `Permanently delete consultation request ${deleteTarget.refId} from ${deleteTarget.fullName}? This action cannot be undone.`
+            : ""
+        }
+        confirmLabel="Delete Permanently"
+        isLoading={isDeleting}
+        onConfirm={executeDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 };

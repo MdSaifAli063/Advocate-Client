@@ -206,6 +206,16 @@ export const ArticlesPageContent: React.FC = () => {
                     className="bg-white rounded-md border border-neutral-200 p-5 sm:p-7 flex flex-col justify-between hover:border-[#B08D57] hover:shadow-xl transition-all duration-300 group border-t-2 border-t-[#B08D57]"
                   >
                     <div>
+                      {article.imageUrl && (
+                        <div className="w-full h-44 sm:h-48 rounded overflow-hidden border border-neutral-200 mb-5 bg-neutral-100">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={article.imageUrl}
+                            alt={article.title}
+                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                          />
+                        </div>
+                      )}
                       {/* Meta details row */}
                       <div className="flex flex-wrap items-center justify-between text-xs text-neutral-500 mb-4 gap-2">
                         <span className="px-2.5 py-1 rounded bg-neutral-100 text-neutral-800 font-semibold border border-[#B08D57]/30 text-[11px]">
@@ -318,6 +328,17 @@ export const ArticlesPageContent: React.FC = () => {
               >
                 <X className="w-5 h-5" />
               </button>
+
+              {activeArticle.imageUrl && (
+                <div className="w-full max-h-72 rounded-md overflow-hidden border border-neutral-200 mb-5 bg-neutral-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activeArticle.imageUrl}
+                    alt={activeArticle.title}
+                    className="w-full h-full max-h-72 object-cover"
+                  />
+                </div>
+              )}
 
               <div className="inline-block px-2.5 py-1 rounded bg-neutral-100 text-neutral-800 text-xs font-semibold border border-[#B08D57]/40 mb-3">
                 {activeArticle.category}
