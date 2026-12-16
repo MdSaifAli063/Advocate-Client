@@ -51,7 +51,7 @@ export const Navbar: React.FC = () => {
               <span className="font-serif-heading text-[14.5px] sm:text-xl lg:text-[14px] xl:text-xl font-bold tracking-tight text-neutral-950 leading-tight group-hover:text-black transition-colors duration-200 truncate">
                 {siteConfig.name}
               </span>
-              <span className="text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#B08D57] font-semibold mt-0.5 truncate">
+              <span className="text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#8A6830] font-semibold mt-0.5 truncate">
                 {siteConfig.firmName}
               </span>
             </div>

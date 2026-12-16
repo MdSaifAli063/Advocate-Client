@@ -93,6 +93,7 @@ export const Hero: React.FC = () => {
                     alt={`${siteConfig.name} - ${siteConfig.firmName}`}
                     fill
                     priority
+                    fetchPriority="high"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 440px"
                     className="object-cover object-top hover:scale-[1.02] transition-transform duration-700 ease-out"
                   />
@@ -119,7 +120,7 @@ export const Hero: React.FC = () => {
                       Specialist in All Case Domains
                     </span>
                   </div>
-                  <span className="text-xs text-[#B08D57] font-semibold shrink-0">{siteConfig.experienceYears} Yrs Exp.</span>
+                  <span className="text-xs text-[#8A6830] font-semibold shrink-0">{siteConfig.experienceYears} Yrs Exp.</span>
                 </div>
               </div>
             </div>

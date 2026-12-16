@@ -237,7 +237,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Copyright & Back to Top */}
-        <div className="pt-7 pb-14 sm:pb-0 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4 pr-0 sm:pr-16">
+        <div className="pt-7 pb-14 sm:pb-0 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-4 pr-0 sm:pr-16">
           <p className="text-center sm:text-left">
             &copy; {new Date().getFullYear()} {siteConfig.firmName} ({siteConfig.name}). All rights reserved.
           </p>

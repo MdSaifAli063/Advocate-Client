@@ -43,10 +43,10 @@ export const Testimonials: React.FC = () => {
 
               <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <h4 className="font-serif-heading text-base font-bold text-neutral-900">
+                  <h3 className="font-serif-heading text-base font-bold text-neutral-900">
                     {t.name}
-                  </h4>
-                  <span className="text-xs text-neutral-500 font-medium tracking-wide block">
+                  </h3>
+                  <span className="text-xs text-neutral-600 font-medium tracking-wide block">
                     {t.category}
                   </span>
                 </div>
